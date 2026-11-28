@@ -1,0 +1,23 @@
+{
+  "name": "taxi-ui",
+  "private": true,
+  "description": "The taxi web runtime build: the standard catalog and the platform's own primitive implementations (primitives/); the tools are the base engine's reasonr-ui",
+  "type": "module",
+  "scripts": {
+    "dev": "reasonr-ui dev --model \"${PILOT_MODEL:-../.deps/pilot-model}/src\"",
+    "test": "reasonr-ui test",
+    "build": "reasonr-ui build",
+    "types": "reasonr-ui types --model \"${PILOT_MODEL:-../.deps/pilot-model}/src\"",
+    "typecheck": "reasonr-ui typecheck"
+  },
+  "dependencies": {
+    "@tycheg/reasonr-runtime": "^0.1.0",
+    "@tycheg/reasonr-std-ui": "^0.1.0",
+    "antd": "^6.7.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tycheg/reasonr-vite": "^0.1.0"
+  }
+}
