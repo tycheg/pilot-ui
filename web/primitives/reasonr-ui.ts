@@ -167,6 +167,8 @@ export interface TableProps<Row> {
   loading: boolean;
   caption?: string;
   size: number;
+  live: boolean;
+  tone?: (row: Row) => string;
   filters: Item[];
   columns: RowItem<Row>[];
   rowActions: RowItem<Row>[];
@@ -180,6 +182,7 @@ export interface ListProps<Row> {
   hasMore: boolean;
   loading: boolean;
   caption?: string;
+  live: boolean;
   children: RowItem<Row>[];
   filters: Item[];
   rowActions: RowItem<Row>[];
@@ -191,8 +194,90 @@ export interface CardProps<V> {
   data: V;
   loading: boolean;
   caption?: string;
+  live: boolean;
   children: Item[];
   actions: Item[];
+  rr: RR;
+}
+
+export interface TimelineProps<Row> {
+  data: Page<Row> | Array<Row>;
+  loadMore(): void;
+  hasMore: boolean;
+  loading: boolean;
+  caption?: string;
+  live: boolean;
+  children: RowItem<Row>[];
+  rr: RR;
+}
+
+export interface MapProps<Row> {
+  data: Page<Row> | Array<Row>;
+  loadMore(): void;
+  hasMore: boolean;
+  loading: boolean;
+  caption?: string;
+  lat: (row: Row) => string;
+  lon: (row: Row) => string;
+  label: (row: Row) => string;
+  live: boolean;
+  cluster: boolean;
+  onOpen(row: Row): void;
+  rr: RR;
+}
+
+export interface RouteMapProps<Row> {
+  data: Page<Row> | Array<Row>;
+  loadMore(): void;
+  hasMore: boolean;
+  loading: boolean;
+  caption?: string;
+  lats: (row: Row) => string;
+  lons: (row: Row) => string;
+  label: (row: Row) => string;
+  live: boolean;
+  onOpen(row: Row): void;
+  rr: RR;
+}
+
+export interface ZoneMapProps<Row> {
+  data: Page<Row> | Array<Row>;
+  loadMore(): void;
+  hasMore: boolean;
+  loading: boolean;
+  caption?: string;
+  lats: (row: Row) => string;
+  lons: (row: Row) => string;
+  label: (row: Row) => string;
+  onOpen(row: Row): void;
+  rr: RR;
+}
+
+export interface CellMapProps<Row> {
+  data: Page<Row> | Array<Row>;
+  loadMore(): void;
+  hasMore: boolean;
+  loading: boolean;
+  caption?: string;
+  cell: (row: Row) => string;
+  amount?: (row: Row) => string;
+  rr: RR;
+}
+
+export interface PolygonEditorProps<V> {
+  value: V;
+  onChange(value: V): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface ChartProps<Row> {
+  data: Array<Row>;
+  loading: boolean;
+  caption?: string;
+  label: (row: Row) => string;
+  amount: (row: Row) => string;
   rr: RR;
 }
 
@@ -210,6 +295,49 @@ export interface TagProps<E> {
 
 export interface DateTimeProps {
   value: string;
+  caption?: string;
+  zone: string;
+  rr: RR;
+}
+
+export interface StateBadgeProps<E> {
+  value: E;
+  caption?: string;
+  rr: RR;
+}
+
+export interface StepperProps<E> {
+  value: E;
+  caption?: string;
+  rr: RR;
+}
+
+export interface CountdownProps {
+  value: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface KpiTileProps<T> {
+  value: T;
+  caption?: string;
+  rr: RR;
+}
+
+export interface FileLinkProps {
+  value: unknown;
+  caption?: string;
+  rr: RR;
+}
+
+export interface AudioPlayerProps {
+  value: unknown;
+  caption?: string;
+  rr: RR;
+}
+
+export interface GalleryProps {
+  value: Array<unknown>;
   caption?: string;
   rr: RR;
 }
@@ -338,13 +466,65 @@ export interface DurationInputProps {
   rr: RR;
 }
 
+export interface FileInputProps {
+  value: unknown;
+  onChange(value: unknown): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface PhoneInputProps {
+  value: string;
+  onChange(value: string): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface MoneyInputProps {
+  value: string;
+  onChange(value: string): void;
+  error?: string;
+  caption?: string;
+  currency: string;
+  rr: RR;
+}
+
+export interface WeekScheduleInputProps<V> {
+  value: Array<V>;
+  onChange(value: Array<V>): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface PermissionTreeProps {
+  value: Array<unknown>;
+  onChange(value: Array<unknown>): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface SuggestInputProps<R, K> {
+  value: K;
+  onChange(value: K): void;
+  error?: string;
+  caption?: string;
+  suggest: (text: string) => Promise<Array<R>>;
+  keyOf: (row: R) => K;
+  label: (row: R) => string;
+  rr: RR;
+}
+
 export interface EntityPickerProps<R, K> {
   value: K | Array<K>;
   onChange(value: K | Array<K>): void;
   error?: string;
   caption?: string;
   search: (text: string) => Promise<Array<R>>;
-  key: (row: R) => K;
+  keyOf: (row: R) => K;
   label: (row: R) => string;
   rr: RR;
 }
