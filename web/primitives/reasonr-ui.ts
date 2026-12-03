@@ -3,6 +3,170 @@
 
 import type { Item, Page, RowItem, RR } from "@tycheg/reasonr-runtime";
 
+export type RideStatus = "booked" | "assigned" | "arrived" | "onBoard" | "completed" | "cancelled";
+
+export interface RideRow {
+  rideId: string;
+  riderName: string;
+  pickup: string;
+  dropoff: string;
+  classCode: string;
+  fare: string;
+  status: RideStatus;
+  driver: string;
+  bookedAt: string;
+}
+
+export interface RideDetails {
+  rideId: string;
+  riderName: string;
+  riderPhone: string;
+  pickup: string;
+  dropoff: string;
+  classCode: string;
+  miles: string;
+  minutes: number;
+  fare: string;
+  note: string;
+  status: RideStatus;
+  driver: string;
+  bookedAt: string;
+  reason: string;
+}
+
+export interface RideEvent {
+  name: string;
+  at: string;
+  args: Record<string, string>;
+}
+
+export interface Booking_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface Booking_Place {
+  label: string;
+  lat: number;
+  lon: number;
+}
+
+export interface Booking_Route {
+  meters: number;
+  seconds: number;
+}
+
+export interface RideFare {
+  found: boolean;
+  amount: string;
+}
+
+export interface ClassOption {
+  code: string;
+  name: string;
+}
+
+export type JobStatus = "open" | "assigned" | "arrived" | "onBoard" | "completed" | "cancelled";
+
+export interface JobRow {
+  jobId: string;
+  pickup: string;
+  dropoff: string;
+  classCode: string;
+  fare: string;
+  status: JobStatus;
+  unit: string;
+  bookedAt: string;
+}
+
+export interface JobDetails {
+  jobId: string;
+  pickup: string;
+  dropoff: string;
+  classCode: string;
+  fare: string;
+  status: JobStatus;
+  unit: string;
+  bookedAt: string;
+}
+
+export interface JobBrief {
+  status: JobStatus | null;
+  pickup: string;
+  dropoff: string;
+  fare: string;
+}
+
+export interface JobEvent {
+  name: string;
+  at: string;
+  args: Record<string, string>;
+}
+
+export interface Dispatch_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export type UnitState = "offline" | "available" | "onJob";
+
+export interface UnitOption {
+  unitId: string;
+  label: string;
+}
+
+export interface UnitRow {
+  unitId: string;
+  callSign: string;
+  name: string;
+  state: UnitState;
+}
+
+export interface UnitLabel {
+  found: boolean;
+  name: string;
+  callSign: string;
+}
+
+export interface Shift {
+  unitId: string;
+  callSign: string;
+  name: string;
+  enlisted: boolean;
+  state: UnitState;
+  job: string | null;
+  jobStatus: JobStatus | null;
+  pickup: string;
+  dropoff: string;
+  fare: string;
+}
+
+export type DriverStatus = "applied" | "approved" | "rejected";
+
+export interface DriverRow {
+  driverId: string;
+  name: string;
+  phone: string;
+  callSign: string;
+  status: DriverStatus;
+  appliedAt: string;
+}
+
+export interface DriverDetails {
+  driverId: string;
+  driverName: string;
+  driverPhone: string;
+  callSign: string;
+  status: DriverStatus | null;
+  appliedAt: string | null;
+  rejection: string;
+}
+
+export interface Drivers_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
 export interface ClassGroupRow {
   groupId: string;
   name: string;
@@ -159,6 +323,17 @@ export interface Geo_GeoPoint {
   lon: number;
 }
 
+export interface Geo_Place {
+  label: string;
+  lat: number;
+  lon: number;
+}
+
+export interface Geo_Route {
+  meters: number;
+  seconds: number;
+}
+
 export interface Geo_Label {
   name: string;
 }
@@ -277,6 +452,17 @@ export interface CityRef {
   archived: boolean;
 }
 
+export interface CityOption {
+  code: string;
+  name: string;
+}
+
+export interface Organization_Place {
+  label: string;
+  lat: number;
+  lon: number;
+}
+
 export interface Organization_Label {
   name: string;
 }
@@ -285,8 +471,78 @@ export interface Organization_Labels {
   names: Array<string>;
 }
 
+export interface RateRow {
+  cardId: string;
+  classCode: string;
+  baseFare: string;
+  perMile: string;
+  perMinute: string;
+  minimumFare: string;
+}
+
+export interface RateDetails {
+  classCode: string;
+  baseFare: string;
+  perMile: string;
+  perMinute: string;
+  minimumFare: string;
+}
+
+export interface Fare {
+  found: boolean;
+  amount: string;
+  meters: number;
+  seconds: number;
+}
+
+export interface Pricing_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
 export interface Account {
   name: string | null;
+}
+
+export type RideRidesSort = "bookedAtDesc" | "bookedAt";
+
+export type JobBoardSort = "bookedAtDesc" | "bookedAt";
+
+export type UnitUnitsSort = "callSign" | "callSignDesc";
+
+export type DriverDriversSort = "appliedAtDesc" | "appliedAt";
+
+export type ClassGroupGroupsSort = "name" | "nameDesc";
+
+export type VehicleColorColorsSort = "name" | "nameDesc";
+
+export type VehicleMakeMakesSort = "name" | "nameDesc";
+
+export type VehicleModelModelsSort = "name" | "nameDesc";
+
+export type CityCitiesSort = "name" | "nameDesc";
+
+export type RegionRegionsSort = "name" | "nameDesc" | "country" | "countryDesc";
+
+export type BaseBasesSort = "name" | "nameDesc";
+
+export type EmployeeStaffSort = "name" | "nameDesc";
+
+export type InvitationInvitationsSort = "invitedAtDesc" | "invitedAt";
+
+export type LegalEntityLegalEntitiesSort = "name" | "nameDesc";
+
+export type RoleRolesSort = "name" | "nameDesc";
+
+export interface PreparedRideBook {
+  from: Array<Booking_Place>;
+  to: Array<Booking_Place>;
+  route: Booking_Route;
+  quoted: RideFare;
+}
+
+export interface PreparedJobAssign {
+  u: UnitLabel;
 }
 
 export interface PreparedVehicleClassAdd {
@@ -365,6 +621,7 @@ export interface TableProps<Row> {
   size: number;
   live: boolean;
   tone?: (row: Row) => string;
+  pages: boolean;
   filters: Item[];
   columns: RowItem<Row>[];
   rowActions: RowItem<Row>[];
@@ -520,6 +777,12 @@ export interface KpiTileProps<T> {
   rr: RR;
 }
 
+export interface ColorProps {
+  value: string;
+  caption?: string;
+  rr: RR;
+}
+
 export interface FileLinkProps {
   value: unknown;
   caption?: string;
@@ -670,7 +933,31 @@ export interface FileInputProps {
   rr: RR;
 }
 
+export interface ZoneInputProps {
+  value: string;
+  onChange(value: string): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface CountryInputProps {
+  value: string;
+  onChange(value: string): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
 export interface PhoneInputProps {
+  value: string;
+  onChange(value: string): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface ColorInputProps {
   value: string;
   onChange(value: string): void;
   error?: string;
@@ -737,6 +1024,14 @@ export interface GroupProps<V> {
 export interface ListInputProps<T> {
   value: Array<T>;
   onChange(value: Array<T>): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface PointInputProps<V> {
+  value: V;
+  onChange(value: V): void;
   error?: string;
   caption?: string;
   rr: RR;

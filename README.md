@@ -5,6 +5,7 @@ The UI developers' part: implementations of the model's own primitives. `web/` i
 | What | Where |
 |---|---|
 | Own `Tag` implementation: employee and invitation statuses in color; replaces the catalog primitive | `web/primitives/Tag.tsx` |
+| Own `PointInput`, declared by the model (`primitives/map.rr`): a point chosen on the map (MapLibre GL, the app's tiles), such as a city's center or a base's place | `web/primitives/PointInput.tsx`, `pointMap.tsx` |
 | Primitive interfaces generated from the model (`reasonr build --ui-types`) | `web/primitives/reasonr-ui.ts` |
 
 ```sh
