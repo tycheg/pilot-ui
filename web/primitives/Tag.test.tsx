@@ -9,7 +9,7 @@ import Tag from "./Tag";
 
 const rr: RR = { root: { "data-rr": "x" }, submit: {}, open: {}, more: {}, input: () => ({}), result: () => ({}), item: () => ({}) };
 
-describe("taxi Tag", () => {
+describe("Fareline Tag", () => {
   it("overrides the standard catalog Tag", () => {
     const registry = { ...std, ...own };
     expect(registry.Tag).toBe(Tag);
@@ -17,9 +17,9 @@ describe("taxi Tag", () => {
   });
 
   it("a status in color", () => {
-    const { container } = render(<Tag value="paid" rr={rr} />);
+    const { container } = render(<Tag value="active" rr={rr} />);
     const tag = container.querySelector("[data-rr=x]")!;
-    expect(tag.textContent).toBe("paid");
+    expect(tag.textContent).toBe("active");
     expect(tag.className).toContain("green");
   });
 });

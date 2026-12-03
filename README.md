@@ -4,7 +4,7 @@ The UI developers' part: implementations of the model's own primitives. `web/` i
 
 | What | Where |
 |---|---|
-| Own `Tag` implementation: order and driver statuses in color; replaces the catalog primitive | `web/primitives/Tag.tsx` |
+| Own `Tag` implementation: employee and invitation statuses in color; replaces the catalog primitive | `web/primitives/Tag.tsx` |
 | Primitive interfaces generated from the model (`reasonr build --ui-types`) | `web/primitives/reasonr-ui.ts` |
 
 ```sh

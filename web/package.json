@@ -1,7 +1,7 @@
 {
-  "name": "taxi-ui",
+  "name": "fareline-ui",
   "private": true,
-  "description": "The taxi web runtime build: the standard catalog and the platform's own primitive implementations (primitives/); the tools are the base engine's reasonr-ui",
+  "description": "The Fareline web runtime build: the standard catalog and the platform's own primitive implementations (primitives/); the tools are the base engine's reasonr-ui",
   "type": "module",
   "scripts": {
     "dev": "reasonr-ui dev --model \"${PILOT_MODEL:-../.deps/pilot-model}/src\"",
@@ -11,8 +11,8 @@
     "typecheck": "reasonr-ui typecheck"
   },
   "dependencies": {
-    "@tycheg/reasonr-runtime": "^0.3.0",
-    "@tycheg/reasonr-std-ui": "^0.3.0",
+    "@tycheg/reasonr-runtime": "^0.3.1",
+    "@tycheg/reasonr-std-ui": "^0.3.1",
     "antd": "^6.7.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

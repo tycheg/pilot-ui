@@ -3,122 +3,318 @@
 
 import type { Item, Page, RowItem, RR } from "@tycheg/reasonr-runtime";
 
-export type TripStage = "searching" | "offered" | "assigned" | "completed" | "noDrivers" | "cancelled";
-
-export type DriverStatus = "offline" | "free" | "offered" | "busy";
-
-export type OfferOutcome = "pending" | "accepted" | "declined" | "expired" | "withdrawn";
-
-export type Dispatch_CarClass = "economy" | "comfort";
-
-export type Dispatch_Currency = "rub";
-
-export interface Dispatch_Money {
-  amount: string;
-  currency: Dispatch_Currency;
+export interface ClassGroupRow {
+  groupId: string;
+  name: string;
+  archived: boolean;
 }
 
-export interface Dispatch_GeoPoint {
+export interface ClassGroupDetails {
+  groupId: string;
+  groupName: string;
+  archived: boolean;
+}
+
+export interface GroupState {
+  exists: boolean;
+  archived: boolean;
+}
+
+export interface ClassRow {
+  classId: string;
+  code: string;
+  name: string;
+  group: string | null;
+  groupName: string;
+  position: number;
+  archived: boolean;
+}
+
+export interface ClassDetails {
+  classId: string;
+  code: string;
+  className: string;
+  inGroup: string | null;
+  groupName: string;
+  atPosition: number;
+  accepted: Array<string>;
+  acceptedNames: Array<string>;
+  archived: boolean;
+}
+
+export interface ColorRow {
+  colorId: string;
+  name: string;
+  hex: string;
+  archived: boolean;
+}
+
+export interface ColorDetails {
+  colorId: string;
+  colorName: string;
+  colorHex: string;
+  archived: boolean;
+}
+
+export interface MakeRow {
+  makeId: string;
+  name: string;
+  archived: boolean;
+}
+
+export interface MakeDetails {
+  makeId: string;
+  makeName: string;
+  archived: boolean;
+}
+
+export interface MakeState {
+  exists: boolean;
+  archived: boolean;
+}
+
+export interface ModelRow {
+  modelId: string;
+  make: string | null;
+  makeName: string;
+  name: string;
+  archived: boolean;
+}
+
+export interface ModelDetails {
+  modelId: string;
+  ofMake: string | null;
+  makeName: string;
+  modelName: string;
+  archived: boolean;
+}
+
+export interface Fleet_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface Fleet_Label {
+  name: string;
+}
+
+export interface Fleet_Labels {
+  names: Array<string>;
+}
+
+export interface CityRow {
+  cityId: string;
+  code: string;
+  name: string;
+  region: string | null;
+  regionName: string;
+  archived: boolean;
+}
+
+export interface CityDetails {
+  cityId: string;
+  code: string;
+  cityName: string;
+  inRegion: string | null;
+  regionName: string;
+  cityCenter: Geo_GeoPoint;
+  archived: boolean;
+}
+
+export interface CityByCode {
+  known: boolean;
+  cityId: string | null;
+  name: string;
+  archived: boolean;
+}
+
+export interface RegionRow {
+  regionId: string;
+  name: string;
+  country: string;
+  timeZone: string;
+  archived: boolean;
+}
+
+export interface RegionDetails {
+  regionId: string;
+  regionName: string;
+  regionCountry: string;
+  regionZone: string;
+  archived: boolean;
+}
+
+export interface RegionState {
+  exists: boolean;
+  archived: boolean;
+}
+
+export interface Geo_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface Geo_GeoPoint {
   lat: number;
   lon: number;
 }
 
-export interface Car {
-  plate: string;
-  model: string;
-  carClass: Dispatch_CarClass;
-}
-
-export interface DriverInfo {
-  driverId: string;
+export interface Geo_Label {
   name: string;
-  plate: string;
 }
 
-export interface DriverState {
-  status: DriverStatus;
-  currentTrip: string | null;
-}
-
-export type OrderStatus = "searching" | "offered" | "assigned" | "completed" | "paid" | "unpaid" | "cancelled" | "noDrivers";
-
-export type Ordering_CarClass = "economy" | "comfort";
-
-export type Ordering_Currency = "rub";
-
-export interface Ordering_Money {
-  amount: string;
-  currency: Ordering_Currency;
-}
-
-export interface Ordering_GeoPoint {
-  lat: number;
-  lon: number;
-}
-
-export interface Route {
-  from: Ordering_GeoPoint;
-  to: Ordering_GeoPoint;
-  distanceKm: number;
-}
-
-export interface OrderRow {
-  orderId: string;
-  status: OrderStatus;
-  price: Ordering_Money;
-  placedAt: string;
-}
-
-export interface OrderCard {
-  status: OrderStatus;
-  price: Ordering_Money;
-  driver: AssignedDriver | null;
-  tip: Ordering_Money | null;
-}
-
-export interface AssignedDriver {
+export interface BaseRow {
+  baseId: string;
   name: string;
-  plate: string;
+  city: string;
+  cityName: string;
+  address: string;
+  archived: boolean;
 }
 
-export interface BoardRow {
-  orderId: string;
-  status: OrderStatus;
-  driverName: string | null;
-  plate: string | null;
+export interface BaseDetails {
+  baseId: string;
+  baseName: string;
+  baseCity: string;
+  cityName: string;
+  baseAddress: string;
+  basePoint: Organization_GeoPoint | null;
+  archived: boolean;
 }
 
-export interface CustomerProfile {
-  phone: string | null;
-  blocked: boolean;
+export interface CompanySettings {
+  companyId: string;
+  companyName: string;
+  companyPhone: string;
+  companyEmail: string;
+  companyWebsite: string;
+  companyZone: string;
+  dynamicSurge: boolean;
 }
 
-export interface HomeAddress {
-  address: string | null;
-}
+export type EmployeeStatus = "active" | "dismissed";
 
-export interface StaffProfile {
+export interface EmployeeRow {
+  employeeId: string;
   name: string;
+  base: string | null;
+  baseName: string;
+  status: EmployeeStatus;
+}
+
+export interface EmployeeDetails {
+  employeeId: string;
+  employeeName: string;
   email: string | null;
-}
-
-export interface OrderDetails {
-  orderId: string;
-  status: OrderStatus;
-  orderRoute: Route;
-  requestedClass: Ordering_CarClass;
-  price: Ordering_Money;
-  placedAt: string;
-  driverName: string | null;
-}
-
-export interface CustomerRow {
-  customerId: string;
   phone: string | null;
+  toBase: string | null;
+  baseName: string;
+  status: EmployeeStatus;
+  joinedAt: string | null;
+  assigned: Array<string>;
+  roleNames: Array<string>;
+}
+
+export type InvitationStatus = "open" | "accepted" | "revoked";
+
+export interface InvitationRow {
+  invitationId: string;
+  name: string;
+  status: InvitationStatus;
+  invitedAt: string;
+}
+
+export interface InvitationOffer {
+  invitationId: string;
+  name: string;
+  status: InvitationStatus;
+}
+
+export interface LegalEntityRow {
+  legalEntityId: string;
+  name: string;
+  legalName: string;
+  taxId: string | null;
+  archived: boolean;
+}
+
+export interface LegalEntityDetails {
+  legalEntityId: string;
+  entityName: string;
+  entityLegalName: string;
+  entityTaxId: string | null;
+  entityPhone: string;
+  entityAddress: string;
+  entityMailingAddress: string;
+  archived: boolean;
+}
+
+export interface Organization_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface RoleRow {
+  roleId: string;
+  name: string;
+}
+
+export interface RoleDetails {
+  roleId: string;
+  roleName: string;
+  rolePermissions: Array<string>;
+  roleScopes: Array<string>;
+}
+
+export interface Organization_GeoPoint {
+  lat: number;
+  lon: number;
+}
+
+export interface CityRef {
+  known: boolean;
+  name: string;
+  archived: boolean;
+}
+
+export interface Organization_Label {
+  name: string;
+}
+
+export interface Organization_Labels {
+  names: Array<string>;
 }
 
 export interface Account {
   name: string | null;
+}
+
+export interface PreparedVehicleClassAdd {
+  g: GroupState;
+}
+
+export interface PreparedVehicleClassChange {
+  g: GroupState;
+}
+
+export interface PreparedVehicleModelAdd {
+  m: MakeState;
+}
+
+export interface PreparedCityAdd {
+  r: RegionState;
+}
+
+export interface PreparedCityChange {
+  r: RegionState;
+}
+
+export interface PreparedBaseOpen {
+  c: CityRef;
+}
+
+export interface PreparedBaseChange {
+  c: CityRef;
 }
 
 export interface MenuProps {
@@ -350,7 +546,7 @@ export interface FieldsProps<V> {
 }
 
 export interface ItemsProps<T> {
-  value: Array<T> | Array<T>;
+  value: Array<T>;
   caption?: string;
   rr: RR;
 }
@@ -403,8 +599,8 @@ export interface TextInputProps {
 }
 
 export interface NumberInputProps {
-  value: number | string | string | number;
-  onChange(value: number | string | string | number): void;
+  value: number | string;
+  onChange(value: number | string): void;
   error?: string;
   caption?: string;
   rr: RR;
@@ -500,8 +696,8 @@ export interface WeekScheduleInputProps<V> {
 }
 
 export interface PermissionTreeProps {
-  value: Array<unknown>;
-  onChange(value: Array<unknown>): void;
+  value: Array<string>;
+  onChange(value: Array<string>): void;
   error?: string;
   caption?: string;
   rr: RR;
@@ -539,8 +735,8 @@ export interface GroupProps<V> {
 }
 
 export interface ListInputProps<T> {
-  value: Array<T> | Array<T>;
-  onChange(value: Array<T> | Array<T>): void;
+  value: Array<T>;
+  onChange(value: Array<T>): void;
   error?: string;
   caption?: string;
   rr: RR;
