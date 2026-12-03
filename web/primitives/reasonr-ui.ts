@@ -567,10 +567,12 @@ export interface PreparedCityChange {
 
 export interface PreparedBaseOpen {
   c: CityRef;
+  found: Array<Organization_Place>;
 }
 
 export interface PreparedBaseChange {
   c: CityRef;
+  found: Array<Organization_Place>;
 }
 
 export interface MenuProps {
