@@ -141,14 +141,43 @@ export interface Shift {
   fare: string;
 }
 
-export type DriverStatus = "applied" | "approved" | "rejected";
+export type DriverStatus = "applied" | "approved" | "rejected" | "suspended" | "deactivated";
+
+export type DocumentReview = "missing" | "pending" | "accepted" | "rejected";
+
+export type IdKind = "passport" | "stateId";
+
+export interface License {
+  number: string;
+  state: string;
+  expires: string;
+  photo: unknown;
+}
+
+export interface IdDocument {
+  kind: IdKind;
+  number: string;
+  expires: string;
+  photo: unknown;
+}
 
 export interface DriverRow {
   driverId: string;
   name: string;
   phone: string;
   callSign: string;
+  base: string | null;
+  baseName: string;
   status: DriverStatus;
+  appliedAt: string;
+}
+
+export interface ReviewRow {
+  driverId: string;
+  name: string;
+  status: DriverStatus;
+  license: DocumentReview;
+  idDocument: DocumentReview;
   appliedAt: string;
 }
 
@@ -160,11 +189,85 @@ export interface DriverDetails {
   status: DriverStatus | null;
   appliedAt: string | null;
   rejection: string;
+  atBase: string | null;
+  baseName: string;
+  tagged: Array<string>;
+  tagNames: Array<string>;
+  statusReason: string;
+  permanently: boolean;
+  vehicleId: string | null;
+  vehicle: string;
+  license: License | null;
+  licenseReview: DocumentReview;
+  licenseRejection: string;
+  idDocument: IdDocument | null;
+  idReview: DocumentReview;
+  idRejection: string;
+  photos: Array<unknown>;
+}
+
+export interface DriverEvent {
+  name: string;
+  at: string;
+  args: Record<string, string>;
+}
+
+export interface Drivers_BaseOption {
+  baseId: string;
+  name: string;
+}
+
+export interface BaseState {
+  exists: boolean;
+  archived: boolean;
+}
+
+export interface VehicleState {
+  exists: boolean;
+  approved: boolean;
+  archived: boolean;
+  plate: string;
+  vehicleClass: string;
+}
+
+export interface TagOption {
+  tagId: string;
+  name: string;
+}
+
+export interface Drivers_VehicleOption {
+  vehicleId: string;
+  label: string;
+}
+
+export interface NoteRow {
+  noteId: string;
+  text: string;
+  at: string;
+}
+
+export interface NoteDetails {
+  noteId: string;
+  noteText: string;
+  writtenAt: string;
+  driverName: string;
 }
 
 export interface Drivers_RoleGrants {
   permissions: Array<string>;
   scopes: Array<string>;
+}
+
+export interface Drivers_Label {
+  name: string;
+}
+
+export interface Drivers_Labels {
+  names: Array<string>;
+}
+
+export interface Drivers_StaffBases {
+  bases: Array<string>;
 }
 
 export interface ClassGroupRow {
@@ -220,6 +323,60 @@ export interface ColorDetails {
   archived: boolean;
 }
 
+export interface PayPlanRow {
+  planId: string;
+  name: string;
+  dailyFee: string;
+  archived: boolean;
+}
+
+export interface PayPlanDetails {
+  planId: string;
+  planName: string;
+  planFee: string;
+  archived: boolean;
+}
+
+export interface GroupTypeRow {
+  typeId: string;
+  name: string;
+  archived: boolean;
+}
+
+export interface GroupTypeDetails {
+  typeId: string;
+  typeName: string;
+  archived: boolean;
+}
+
+export interface GroupParts {
+  typeKnown: boolean;
+  planKnown: boolean;
+}
+
+export interface VehicleGroupRow {
+  groupId: string;
+  name: string;
+  typeName: string;
+  planName: string;
+  priority: number;
+  archived: boolean;
+}
+
+export interface VehicleGroupDetails {
+  groupId: string;
+  groupName: string;
+  ofType: string | null;
+  typeName: string;
+  onPlan: string | null;
+  planName: string;
+  groupPriority: number;
+  groupBalanceLimit: string;
+  allowed: Array<string>;
+  classNames: Array<string>;
+  archived: boolean;
+}
+
 export interface MakeRow {
   makeId: string;
   name: string;
@@ -235,6 +392,11 @@ export interface MakeDetails {
 export interface MakeState {
   exists: boolean;
   archived: boolean;
+}
+
+export interface Fleet_BaseOption {
+  baseId: string;
+  name: string;
 }
 
 export interface ModelRow {
@@ -264,6 +426,64 @@ export interface Fleet_Label {
 
 export interface Fleet_Labels {
   names: Array<string>;
+}
+
+export interface Fleet_StaffBases {
+  bases: Array<string>;
+}
+
+export interface PartState {
+  usable: boolean;
+  name: string;
+  code: string;
+}
+
+export type VehicleReview = "pending" | "approved" | "rejected";
+
+export interface VehicleSpec {
+  modelKnown: boolean;
+  colorKnown: boolean;
+  classKnown: boolean;
+  groupKnown: boolean;
+  baseKnown: boolean;
+  name: string;
+  classCode: string;
+}
+
+export interface VehicleRow {
+  vehicleId: string;
+  plate: string;
+  name: string;
+  className: string;
+  year: number;
+  baseName: string;
+  review: VehicleReview;
+  archived: boolean;
+}
+
+export interface VehicleDetails {
+  vehicleId: string;
+  vehiclePlate: string;
+  ofModel: string | null;
+  inColor: string | null;
+  inClass: string | null;
+  madeIn: number;
+  vehicleVin: string;
+  inGroup: string | null;
+  atBase: string | null;
+  vehiclePhotos: Array<unknown>;
+  name: string;
+  className: string;
+  groupName: string;
+  baseName: string;
+  review: VehicleReview;
+  rejection: string;
+  archived: boolean;
+}
+
+export interface Fleet_VehicleOption {
+  vehicleId: string;
+  label: string;
 }
 
 export interface CityRow {
@@ -388,6 +608,10 @@ export interface EmployeeDetails {
   joinedAt: string | null;
   assigned: Array<string>;
   roleNames: Array<string>;
+  tagged: Array<string>;
+  tagNames: Array<string>;
+  onSchedule: string | null;
+  scheduleName: string;
 }
 
 export type InvitationStatus = "open" | "accepted" | "revoked";
@@ -439,6 +663,45 @@ export interface RoleDetails {
   roleName: string;
   rolePermissions: Array<string>;
   roleScopes: Array<string>;
+  roleBases: Array<string>;
+  baseNames: Array<string>;
+}
+
+export interface RoleReach {
+  bases: Array<string>;
+}
+
+export interface DayHours {
+  day: number;
+  from: string;
+  to: string;
+}
+
+export interface ScheduleRow {
+  scheduleId: string;
+  name: string;
+  archived: boolean;
+}
+
+export interface ScheduleDetails {
+  scheduleId: string;
+  scheduleName: string;
+  scheduleHours: Array<DayHours>;
+  archived: boolean;
+}
+
+export interface TagRow {
+  tagId: string;
+  name: string;
+  hex: string;
+  archived: boolean;
+}
+
+export interface TagDetails {
+  tagId: string;
+  tagName: string;
+  tagHex: string;
+  archived: boolean;
 }
 
 export interface Organization_GeoPoint {
@@ -516,9 +779,17 @@ export type ClassGroupGroupsSort = "name" | "nameDesc";
 
 export type VehicleColorColorsSort = "name" | "nameDesc";
 
+export type PayPlanPlansSort = "name" | "nameDesc";
+
+export type VehicleGroupTypeTypesSort = "name" | "nameDesc";
+
+export type VehicleGroupGroupsSort = "name" | "nameDesc";
+
 export type VehicleMakeMakesSort = "name" | "nameDesc";
 
 export type VehicleModelModelsSort = "name" | "nameDesc";
+
+export type VehicleVehiclesSort = "plate" | "plateDesc";
 
 export type CityCitiesSort = "name" | "nameDesc";
 
@@ -534,6 +805,10 @@ export type LegalEntityLegalEntitiesSort = "name" | "nameDesc";
 
 export type RoleRolesSort = "name" | "nameDesc";
 
+export type WorkScheduleSchedulesSort = "name" | "nameDesc";
+
+export type TagTagsSort = "name" | "nameDesc";
+
 export interface PreparedRideBook {
   from: Array<Booking_Place>;
   to: Array<Booking_Place>;
@@ -545,6 +820,18 @@ export interface PreparedJobAssign {
   u: UnitLabel;
 }
 
+export interface PreparedDriverApprove {
+  b: BaseState;
+}
+
+export interface PreparedDriverMoveToBase {
+  b: BaseState;
+}
+
+export interface PreparedDriverAttachVehicle {
+  v: VehicleState;
+}
+
 export interface PreparedVehicleClassAdd {
   g: GroupState;
 }
@@ -553,8 +840,24 @@ export interface PreparedVehicleClassChange {
   g: GroupState;
 }
 
+export interface PreparedVehicleGroupAdd {
+  parts: GroupParts;
+}
+
+export interface PreparedVehicleGroupChange {
+  parts: GroupParts;
+}
+
 export interface PreparedVehicleModelAdd {
   m: MakeState;
+}
+
+export interface PreparedVehicleAdd {
+  spec: VehicleSpec;
+}
+
+export interface PreparedVehicleChange {
+  spec: VehicleSpec;
 }
 
 export interface PreparedCityAdd {
@@ -573,6 +876,24 @@ export interface PreparedBaseOpen {
 export interface PreparedBaseChange {
   c: CityRef;
   found: Array<Organization_Place>;
+}
+
+export interface ScopeOfAllDrivers {
+  mode: number;
+}
+
+export interface ScopeOfBaseDrivers {
+  mode: number;
+  c0: Array<string> | null;
+}
+
+export interface ScopeOfAllVehicles {
+  mode: number;
+}
+
+export interface ScopeOfBaseVehicles {
+  mode: number;
+  c0: Array<string> | null;
 }
 
 export interface MenuProps {
@@ -935,6 +1256,14 @@ export interface FileInputProps {
   rr: RR;
 }
 
+export interface FilesInputProps {
+  value: Array<unknown>;
+  onChange(value: Array<unknown>): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
 export interface ZoneInputProps {
   value: string;
   onChange(value: string): void;
@@ -985,6 +1314,14 @@ export interface WeekScheduleInputProps<V> {
 }
 
 export interface PermissionTreeProps {
+  value: Array<string>;
+  onChange(value: Array<string>): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface ScopeInputProps {
   value: Array<string>;
   onChange(value: Array<string>): void;
   error?: string;
