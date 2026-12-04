@@ -808,6 +808,26 @@ export interface Pricing_RoleGrants {
   scopes: Array<string>;
 }
 
+export interface DayClass {
+  day: string;
+  classCode: string;
+}
+
+export interface RideDayRow {
+  title: string;
+  day: string;
+  classCode: string;
+  booked: number;
+  completed: number;
+  cancelled: number;
+  revenue: string;
+}
+
+export interface Reporting_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
 export interface Account {
   name: string | null;
 }
