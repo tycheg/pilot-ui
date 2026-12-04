@@ -3,6 +3,27 @@
 
 import type { Item, Page, RowItem, RR } from "@tycheg/reasonr-runtime";
 
+export interface MemberProfile {
+  account: string | null;
+  manager: boolean;
+}
+
+export interface AccountName {
+  name: string;
+}
+
+export interface MyRideRow {
+  rideId: string;
+  pickup: string;
+  dropoff: string;
+  classCode: string;
+  fare: string;
+  status: RideStatus;
+  payment: RidePayment;
+  driver: string;
+  pickupAt: string;
+}
+
 export type RideStatus = "booked" | "assigned" | "arrived" | "onBoard" | "completed" | "cancelled";
 
 export interface RideRow {
@@ -13,6 +34,8 @@ export interface RideRow {
   classCode: string;
   fare: string;
   status: RideStatus;
+  payBy: PayBy;
+  payment: RidePayment;
   driver: string;
   bookedAt: string;
   pickupAt: string;
@@ -27,9 +50,19 @@ export interface RideDetails {
   classCode: string;
   miles: string;
   minutes: number;
+  quoted: string;
+  surge: string;
+  discount: string;
+  points: string;
+  promo: string;
   fare: string;
+  extras: Array<Booking_Extra>;
   note: string;
   status: RideStatus;
+  payBy: PayBy;
+  payment: RidePayment;
+  paymentNote: string;
+  accountName: string;
   driver: string;
   bookedAt: string;
   pickupAt: string;
@@ -67,6 +100,176 @@ export interface RideFare {
 export interface ClassOption {
   code: string;
   name: string;
+}
+
+export type Booking_Extra = "childSeat" | "booster" | "pet" | "luggage";
+
+export type PayBy = "cash" | "card" | "account";
+
+export type RidePayment = "cash" | "account" | "authorizing" | "authorized" | "declined" | "paid" | "failed" | "released";
+
+export interface RideQuote {
+  found: boolean;
+  routeFare: string;
+  bandFare: string;
+  extrasFare: string;
+  surcharge: string;
+  surge: string;
+  amount: string;
+}
+
+export interface Price {
+  quoted: string;
+  discount: string;
+  points: string;
+  surge: string;
+  promo: string;
+}
+
+export interface QuoteRow {
+  vehicleClass: string;
+  className: string;
+  fare: string;
+  surge: string;
+  miles: string;
+  minutes: number;
+  pickupAddress: string;
+  dropoffAddress: string;
+}
+
+export interface Booking_RiderTerms {
+  known: boolean;
+  blocked: boolean;
+  name: string;
+  phone: string;
+  points: string;
+  discount: number;
+}
+
+export interface Booking_PromoTerms {
+  valid: boolean;
+  reason: string;
+  percentOff: number;
+  amountOff: string;
+}
+
+export interface Booking_MemberTerms {
+  known: boolean;
+  accountId: string | null;
+  accountName: string;
+  discount: number;
+  name: string;
+  phone: string;
+}
+
+export type AccountStatus = "active" | "blocked";
+
+export interface AccountRow {
+  accountId: string;
+  name: string;
+  balance: string;
+  creditLimit: string;
+  discount: number;
+  members: number;
+  status: AccountStatus;
+  openedAt: string;
+}
+
+export interface AccountDetails {
+  accountId: string;
+  accountName: string;
+  contactEmail: string;
+  balance: string;
+  creditLimit: string;
+  accountDiscount: number;
+  accountHours: Array<Corporate_DayHours>;
+  members: number;
+  status: AccountStatus;
+  blockReason: string;
+  openedAt: string;
+}
+
+export interface AccountEvent {
+  name: string;
+  text: string;
+  at: string;
+  args: Record<string, string>;
+}
+
+export interface AccountTerms {
+  known: boolean;
+  name: string;
+  discount: number;
+}
+
+export type Corporate_InvitationStatus = "open" | "accepted" | "revoked";
+
+export interface Corporate_InvitationRow {
+  invitationId: string;
+  accountName: string;
+  name: string;
+  monthlyLimit: string;
+  manager: boolean;
+  status: Corporate_InvitationStatus;
+  invitedAt: string;
+}
+
+export interface Corporate_InvitationOffer {
+  invitationId: string;
+  name: string;
+  accountName: string;
+  monthlyLimit: string;
+  status: Corporate_InvitationStatus;
+}
+
+export type MemberStatus = "active" | "removed";
+
+export interface MemberRow {
+  memberId: string;
+  name: string;
+  phone: string;
+  monthlyLimit: string;
+  spent: string;
+  manager: boolean;
+  status: MemberStatus;
+  joinedAt: string;
+}
+
+export interface MemberDetails {
+  memberId: string;
+  memberName: string;
+  memberPhone: string;
+  accountId: string | null;
+  accountName: string;
+  monthlyLimit: string;
+  spent: string;
+  left: string;
+  manager: boolean;
+  status: MemberStatus | null;
+}
+
+export interface Corporate_MemberTerms {
+  known: boolean;
+  accountId: string | null;
+  accountName: string;
+  discount: number;
+  name: string;
+  phone: string;
+}
+
+export interface Corporate_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface Corporate_DayHours {
+  day: number;
+  from: string;
+  to: string;
+}
+
+export interface Corporate_Week {
+  hours: Array<Corporate_DayHours>;
 }
 
 export type JobStatus = "scheduled" | "searching" | "offered" | "assigned" | "confirmed" | "arrived" | "onBoard" | "completed" | "cancelled";
@@ -659,19 +862,19 @@ export interface EmployeeDetails {
   scheduleName: string;
 }
 
-export type InvitationStatus = "open" | "accepted" | "revoked";
+export type Organization_InvitationStatus = "open" | "accepted" | "revoked";
 
-export interface InvitationRow {
+export interface Organization_InvitationRow {
   invitationId: string;
   name: string;
-  status: InvitationStatus;
+  status: Organization_InvitationStatus;
   invitedAt: string;
 }
 
-export interface InvitationOffer {
+export interface Organization_InvitationOffer {
   invitationId: string;
   name: string;
-  status: InvitationStatus;
+  status: Organization_InvitationStatus;
 }
 
 export interface LegalEntityRow {
@@ -716,7 +919,7 @@ export interface RoleReach {
   bases: Array<string>;
 }
 
-export interface DayHours {
+export interface Organization_DayHours {
   day: number;
   from: string;
   to: string;
@@ -731,7 +934,7 @@ export interface ScheduleRow {
 export interface ScheduleDetails {
   scheduleId: string;
   scheduleName: string;
-  scheduleHours: Array<DayHours>;
+  scheduleHours: Array<Organization_DayHours>;
   archived: boolean;
 }
 
@@ -779,6 +982,102 @@ export interface Organization_Labels {
   names: Array<string>;
 }
 
+export type CardStatus = "adding" | "active" | "declined" | "removed";
+
+export interface CardRow {
+  cardId: string;
+  label: string;
+  status: CardStatus;
+  reason: string;
+  preferred: boolean;
+  addedAt: string;
+}
+
+export interface CardMethod {
+  method: string;
+  label: string;
+}
+
+export type PaymentStatus = "authorizing" | "authorized" | "declined" | "capturing" | "captured" | "failed" | "cancelled" | "refunded";
+
+export interface PaymentRow {
+  paymentId: string;
+  card: string;
+  amount: string;
+  captured: string;
+  refunded: string;
+  status: PaymentStatus;
+  reason: string;
+  createdAt: string;
+}
+
+export interface PaymentDetails {
+  paymentId: string;
+  card: string;
+  intent: string;
+  amount: string;
+  captured: string;
+  refunded: string;
+  status: PaymentStatus;
+  reason: string;
+  createdAt: string;
+}
+
+export interface PaymentEvent {
+  name: string;
+  text: string;
+  at: string;
+  args: Record<string, string>;
+}
+
+export interface Wallet {
+  customer: string;
+  card: string | null;
+  method: string;
+  label: string;
+}
+
+export interface Payments_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface BandRow {
+  bandId: string;
+  name: string;
+  pickupFare: string;
+  dropoffFare: string;
+  cellCount: number;
+  archived: boolean;
+}
+
+export interface BandDetails {
+  bandId: string;
+  bandName: string;
+  bandArea: Area;
+  pickupFare: string;
+  dropoffFare: string;
+  cells: Array<CellRow>;
+  archived: boolean;
+}
+
+export interface CellRow {
+  cell: unknown;
+}
+
+export interface BandFare {
+  cells: Array<unknown>;
+  pickupFare: string;
+  dropoffFare: string;
+}
+
+export interface AreaRow {
+  bandId: string;
+  name: string;
+  lats: Array<number>;
+  lons: Array<number>;
+}
+
 export interface RateRow {
   cardId: string;
   classCode: string;
@@ -786,6 +1085,10 @@ export interface RateRow {
   perMile: string;
   perMinute: string;
   minimumFare: string;
+  childSeat: string;
+  booster: string;
+  pet: string;
+  luggage: string;
 }
 
 export interface RateDetails {
@@ -796,16 +1099,98 @@ export interface RateDetails {
   minimumFare: string;
 }
 
-export interface Fare {
-  found: boolean;
-  amount: string;
-  meters: number;
-  seconds: number;
+export interface CardOption {
+  cardId: string;
+  classCode: string;
 }
 
 export interface Pricing_RoleGrants {
   permissions: Array<string>;
   scopes: Array<string>;
+}
+
+export interface SurchargeRow {
+  surchargeId: string;
+  name: string;
+  amount: string;
+  archived: boolean;
+}
+
+export interface SurchargeDetails {
+  surchargeId: string;
+  surchargeName: string;
+  surchargeAmount: string;
+  forClasses: Array<string>;
+  surchargeHours: Array<Pricing_DayHours>;
+  archived: boolean;
+}
+
+export interface SurchargeTerms {
+  amount: string;
+  classes: Array<string>;
+  hours: Array<Pricing_DayHours>;
+}
+
+export interface SurgeRow {
+  surgeId: string;
+  name: string;
+  multiplier: string;
+  forBusiness: boolean;
+  archived: boolean;
+}
+
+export interface SurgeDetails {
+  surgeId: string;
+  surgeName: string;
+  surgeMultiplier: string;
+  forClasses: Array<string>;
+  surgeHours: Array<Pricing_DayHours>;
+  forBusiness: boolean;
+  archived: boolean;
+}
+
+export interface SurgeTerms {
+  multiplier: string;
+  classes: Array<string>;
+  hours: Array<Pricing_DayHours>;
+  business: boolean;
+}
+
+export interface PolicyDetails {
+  dynamic: boolean;
+  zone: string;
+  cap: string;
+}
+
+export interface Pricing_DayHours {
+  day: number;
+  from: string;
+  to: string;
+}
+
+export interface Area {
+  lats: Array<number>;
+  lons: Array<number>;
+}
+
+export type Pricing_Extra = "childSeat" | "booster" | "pet" | "luggage";
+
+export interface Quote {
+  found: boolean;
+  routeFare: string;
+  bandFare: string;
+  extrasFare: string;
+  surcharge: string;
+  surge: string;
+  amount: string;
+}
+
+export interface Pricing_Week {
+  hours: Array<Pricing_DayHours>;
+}
+
+export interface Amount {
+  amount: string;
 }
 
 export interface DayClass {
@@ -828,11 +1213,110 @@ export interface Reporting_RoleGrants {
   scopes: Array<string>;
 }
 
+export interface PromoRow {
+  promoId: string;
+  code: string;
+  percentOff: number;
+  amountOff: string;
+  validFrom: string;
+  validTo: string;
+  uses: number;
+  maxUses: number;
+  archived: boolean;
+}
+
+export interface Riders_PromoTerms {
+  valid: boolean;
+  reason: string;
+  percentOff: number;
+  amountOff: string;
+}
+
+export type RiderStatus = "active" | "blocked";
+
+export interface SavedPlace {
+  name: string;
+  label: string;
+  lat: number;
+  lon: number;
+}
+
+export interface PlaceRow {
+  riderId: string;
+  name: string;
+  label: string;
+}
+
+export interface RiderRow {
+  riderId: string;
+  name: string;
+  phone: string;
+  status: RiderStatus;
+  points: string;
+  rides: number;
+  joinedAt: string;
+}
+
+export interface RiderDetails {
+  riderId: string;
+  riderName: string;
+  riderPhone: string;
+  status: RiderStatus | null;
+  points: string;
+  rides: number;
+  voucherNumber: string;
+  voucherDiscount: number;
+  places: Array<SavedPlace>;
+  blockReason: string;
+  joinedAt: string | null;
+}
+
+export interface Riders_RiderTerms {
+  known: boolean;
+  blocked: boolean;
+  name: string;
+  phone: string;
+  points: string;
+  discount: number;
+}
+
+export interface PointsEvent {
+  name: string;
+  text: string;
+  at: string;
+  args: Record<string, string>;
+}
+
+export interface CodeUse {
+  used: boolean;
+}
+
+export interface Riders_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface VoucherRow {
+  voucherId: string;
+  number: string;
+  discount: number;
+  riderCount: number;
+  maxRiders: number;
+  archived: boolean;
+}
+
+export interface VoucherTerms {
+  number: string;
+  discount: number;
+}
+
 export interface Account {
   name: string | null;
 }
 
 export type RideRidesSort = "bookedAtDesc" | "bookedAt" | "riderName" | "riderNameDesc" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc";
+
+export type BusinessAccountAccountsSort = "name" | "nameDesc" | "openedAtDesc" | "balance" | "balanceDesc";
 
 export type JobBoardSort = "bookedAtDesc" | "bookedAt" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc" | "pickupAt" | "pickupAtDesc";
 
@@ -874,11 +1358,48 @@ export type WorkScheduleSchedulesSort = "name" | "nameDesc";
 
 export type TagTagsSort = "name" | "nameDesc";
 
+export type OutOfAreaBandBandsSort = "name" | "nameDesc";
+
+export type SurchargeSurchargesSort = "name" | "nameDesc";
+
+export type ScheduledSurgeSurgesSort = "name" | "nameDesc";
+
+export type RiderRidersSort = "joinedAtDesc" | "name" | "nameDesc" | "points" | "pointsDesc";
+
+export interface PreparedRideRequest {
+  from: Array<Booking_Place>;
+  to: Array<Booking_Place>;
+  route: Booking_Route;
+  quote: RideQuote;
+  terms: Booking_RiderTerms;
+  offer: Booking_PromoTerms;
+}
+
+export interface PreparedRideRequestForWork {
+  from: Array<Booking_Place>;
+  to: Array<Booking_Place>;
+  route: Booking_Route;
+  quote: RideQuote;
+  terms: Booking_MemberTerms;
+}
+
 export interface PreparedRideBook {
   from: Array<Booking_Place>;
   to: Array<Booking_Place>;
   route: Booking_Route;
-  quoted: RideFare;
+  quote: RideQuote;
+}
+
+export interface PreparedMemberInvitationInviteMember {
+  asker: MemberDetails;
+}
+
+export interface PreparedMemberSetLimit {
+  asker: MemberDetails;
+}
+
+export interface PreparedMemberRemove {
+  asker: MemberDetails;
 }
 
 export interface PreparedJobAssign {
@@ -941,6 +1462,14 @@ export interface PreparedBaseOpen {
 export interface PreparedBaseChange {
   c: CityRef;
   found: Array<Organization_Place>;
+}
+
+export interface PreparedCardAdd {
+  w: Wallet;
+}
+
+export interface PreparedRiderSavePlace {
+  found: Array<SavedPlace>;
 }
 
 export interface ScopeOfAllDrivers {
@@ -1435,6 +1964,14 @@ export interface GroupProps<V> {
 export interface ListInputProps<T> {
   value: Array<T>;
   onChange(value: Array<T>): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface CardFormProps {
+  value: string;
+  onChange(value: string): void;
   error?: string;
   caption?: string;
   rr: RR;
