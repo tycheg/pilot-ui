@@ -407,6 +407,11 @@ export interface ModelRow {
   archived: boolean;
 }
 
+export interface ModelOption {
+  modelId: string;
+  label: string;
+}
+
 export interface ModelDetails {
   modelId: string;
   ofMake: string | null;
@@ -767,41 +772,41 @@ export interface Account {
   name: string | null;
 }
 
-export type RideRidesSort = "bookedAtDesc" | "bookedAt";
+export type RideRidesSort = "bookedAtDesc" | "bookedAt" | "riderName" | "riderNameDesc" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc";
 
-export type JobBoardSort = "bookedAtDesc" | "bookedAt";
+export type JobBoardSort = "bookedAtDesc" | "bookedAt" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc";
 
-export type UnitUnitsSort = "callSign" | "callSignDesc";
+export type UnitUnitsSort = "callSign" | "callSignDesc" | "name" | "nameDesc" | "state" | "stateDesc";
 
-export type DriverDriversSort = "appliedAtDesc" | "appliedAt";
+export type DriverDriversSort = "appliedAtDesc" | "appliedAt" | "callSign" | "callSignDesc" | "name" | "nameDesc" | "status" | "statusDesc";
 
 export type ClassGroupGroupsSort = "name" | "nameDesc";
 
 export type VehicleColorColorsSort = "name" | "nameDesc";
 
-export type PayPlanPlansSort = "name" | "nameDesc";
+export type PayPlanPlansSort = "name" | "nameDesc" | "dailyFee" | "dailyFeeDesc";
 
 export type VehicleGroupTypeTypesSort = "name" | "nameDesc";
 
-export type VehicleGroupGroupsSort = "name" | "nameDesc";
+export type VehicleGroupGroupsSort = "name" | "nameDesc" | "priority" | "priorityDesc";
 
 export type VehicleMakeMakesSort = "name" | "nameDesc";
 
 export type VehicleModelModelsSort = "name" | "nameDesc";
 
-export type VehicleVehiclesSort = "plate" | "plateDesc";
+export type VehicleVehiclesSort = "plate" | "plateDesc" | "year" | "yearDesc" | "review" | "reviewDesc";
 
-export type CityCitiesSort = "name" | "nameDesc";
+export type CityCitiesSort = "name" | "nameDesc" | "code" | "codeDesc";
 
 export type RegionRegionsSort = "name" | "nameDesc" | "country" | "countryDesc";
 
-export type BaseBasesSort = "name" | "nameDesc";
+export type BaseBasesSort = "name" | "nameDesc" | "address" | "addressDesc";
 
-export type EmployeeStaffSort = "name" | "nameDesc";
+export type EmployeeStaffSort = "name" | "nameDesc" | "status" | "statusDesc";
 
-export type InvitationInvitationsSort = "invitedAtDesc" | "invitedAt";
+export type InvitationInvitationsSort = "invitedAtDesc" | "invitedAt" | "name" | "nameDesc" | "status" | "statusDesc";
 
-export type LegalEntityLegalEntitiesSort = "name" | "nameDesc";
+export type LegalEntityLegalEntitiesSort = "name" | "nameDesc" | "legalName" | "legalNameDesc" | "taxId" | "taxIdDesc";
 
 export type RoleRolesSort = "name" | "nameDesc";
 
