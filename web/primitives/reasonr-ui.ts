@@ -36,6 +36,7 @@ export interface RideDetails {
 
 export interface RideEvent {
   name: string;
+  text: string;
   at: string;
   args: Record<string, string>;
 }
@@ -99,6 +100,7 @@ export interface JobBrief {
 
 export interface JobEvent {
   name: string;
+  text: string;
   at: string;
   args: Record<string, string>;
 }
@@ -208,6 +210,7 @@ export interface DriverDetails {
 
 export interface DriverEvent {
   name: string;
+  text: string;
   at: string;
   args: Record<string, string>;
 }
