@@ -15,6 +15,7 @@ export interface RideRow {
   status: RideStatus;
   driver: string;
   bookedAt: string;
+  pickupAt: string;
 }
 
 export interface RideDetails {
@@ -31,6 +32,7 @@ export interface RideDetails {
   status: RideStatus;
   driver: string;
   bookedAt: string;
+  pickupAt: string;
   reason: string;
 }
 
@@ -67,7 +69,9 @@ export interface ClassOption {
   name: string;
 }
 
-export type JobStatus = "open" | "assigned" | "arrived" | "onBoard" | "completed" | "cancelled";
+export type JobStatus = "scheduled" | "searching" | "offered" | "assigned" | "confirmed" | "arrived" | "onBoard" | "completed" | "cancelled";
+
+export type JobTiming = "onTime" | "ahead" | "overdue";
 
 export interface JobRow {
   jobId: string;
@@ -78,6 +82,8 @@ export interface JobRow {
   status: JobStatus;
   unit: string;
   bookedAt: string;
+  pickupAt: string;
+  timing: JobTiming;
 }
 
 export interface JobDetails {
@@ -89,6 +95,8 @@ export interface JobDetails {
   status: JobStatus;
   unit: string;
   bookedAt: string;
+  pickupAt: string;
+  timing: JobTiming;
 }
 
 export interface JobBrief {
@@ -96,6 +104,11 @@ export interface JobBrief {
   pickup: string;
   dropoff: string;
   fare: string;
+  pickupAt: string | null;
+}
+
+export interface JobCell {
+  cell: unknown | null;
 }
 
 export interface JobEvent {
@@ -124,10 +137,25 @@ export interface UnitRow {
   state: UnitState;
 }
 
+export interface NearbyUnit {
+  unitId: string;
+  label: string;
+  steps: number;
+}
+
+export interface UnitSpot {
+  unitId: string;
+  label: string;
+  state: UnitState;
+  lat: number;
+  lon: number;
+}
+
 export interface UnitLabel {
   found: boolean;
   name: string;
   callSign: string;
+  state: UnitState;
 }
 
 export interface Shift {
@@ -141,6 +169,15 @@ export interface Shift {
   pickup: string;
   dropoff: string;
   fare: string;
+  pickupAt: string | null;
+  upcoming: string | null;
+  upcomingPickup: string;
+  upcomingAt: string | null;
+  offer: string | null;
+  offerUntil: string | null;
+  offerPickup: string;
+  offerDropoff: string;
+  offerFare: string;
 }
 
 export type DriverStatus = "applied" | "approved" | "rejected" | "suspended" | "deactivated";
@@ -777,7 +814,7 @@ export interface Account {
 
 export type RideRidesSort = "bookedAtDesc" | "bookedAt" | "riderName" | "riderNameDesc" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc";
 
-export type JobBoardSort = "bookedAtDesc" | "bookedAt" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc";
+export type JobBoardSort = "bookedAtDesc" | "bookedAt" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc" | "pickupAt" | "pickupAtDesc";
 
 export type UnitUnitsSort = "callSign" | "callSignDesc" | "name" | "nameDesc" | "state" | "stateDesc";
 
