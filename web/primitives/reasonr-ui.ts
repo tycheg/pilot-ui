@@ -469,6 +469,15 @@ export interface JobBrief {
   pickupAt: string | null;
 }
 
+export interface WaitingJob {
+  jobId: string;
+  lat: number;
+  lon: number;
+  classCode: string;
+  rideSeconds: number;
+  pickupAt: string;
+}
+
 export interface JobCell {
   cell: unknown | null;
 }
@@ -548,6 +557,14 @@ export interface Shift {
   offerPickup: string;
   offerDropoff: string;
   offerFare: string;
+}
+
+export interface Candidate {
+  unitId: string;
+  lat: number;
+  lon: number;
+  freeSince: string;
+  upcomingAt: string | null;
 }
 
 export type DriverStatus = "applied" | "approved" | "rejected" | "suspended" | "deactivated";
@@ -977,6 +994,201 @@ export interface Geo_Route {
 }
 
 export interface Geo_Label {
+  name: string;
+}
+
+export interface AnnouncementRow {
+  announcementId: string;
+  publishedAt: string;
+  title: string;
+  baseNames: string;
+  pushOnly: boolean;
+  reached: number;
+  withdrawn: boolean;
+}
+
+export interface AnnouncementDetails {
+  announcementId: string;
+  publishedAt: string;
+  title: string;
+  text: string;
+  baseNames: string;
+  pushOnly: boolean;
+  byName: string;
+  reached: number;
+  withdrawn: boolean;
+}
+
+export interface NewsKey {
+  announcement: string;
+  driver: string;
+}
+
+export interface NewsRow {
+  newsId: string;
+  at: string;
+  title: string;
+  text: string;
+}
+
+export interface NewsRef {
+  newsId: string;
+}
+
+export interface BaseNames {
+  names: string;
+}
+
+export interface BulletinRow {
+  bulletinId: string;
+  postedAt: string;
+  text: string;
+  important: boolean;
+  byName: string;
+  archived: boolean;
+}
+
+export interface BulletinDetails {
+  bulletinId: string;
+  postedAt: string;
+  bulletinText: string;
+  isImportant: boolean;
+  byName: string;
+  archived: boolean;
+}
+
+export interface ChatRow {
+  driverId: string;
+  driverName: string;
+  lastText: string;
+  lastAt: string;
+  unread: number;
+  sos: boolean;
+}
+
+export interface ChatDetails {
+  driverId: string;
+  driverName: string;
+  unread: number;
+  sos: boolean;
+  messages: number;
+}
+
+export interface MyChatState {
+  driverId: string;
+  messages: number;
+  sos: boolean;
+}
+
+export interface MessageRow {
+  messageId: string;
+  at: string;
+  author: string;
+  text: string;
+  fromDriver: boolean;
+  sos: boolean;
+}
+
+export interface Messaging_BaseOption {
+  baseId: string;
+  name: string;
+}
+
+export interface DriverRef {
+  driverId: string;
+}
+
+export interface Reach {
+  name: string;
+  deviceToken: string;
+  platform: Platform;
+}
+
+export interface DriverDevice {
+  driverId: string;
+  registered: boolean;
+  platform: Platform | null;
+  since: string | null;
+}
+
+export interface RiderDevice {
+  riderId: string;
+  registered: boolean;
+  platform: Platform | null;
+  since: string | null;
+}
+
+export interface BaseRef {
+  baseId: string | null;
+}
+
+export interface StaffOption {
+  staffId: string;
+  name: string;
+}
+
+export type TicketStatus = "received" | "open" | "onHold" | "solved" | "closed" | "spam";
+
+export type TicketPriority = "low" | "normal" | "high";
+
+export interface TopicRow {
+  topicId: string;
+  name: string;
+  archived: boolean;
+}
+
+export interface TopicDetails {
+  topicId: string;
+  topicName: string;
+  archived: boolean;
+}
+
+export interface TicketRow {
+  ticketId: string;
+  openedAt: string;
+  requester: string;
+  topicName: string;
+  subject: string;
+  status: TicketStatus;
+  priority: TicketPriority;
+  assigneeName: string;
+  updatedAt: string;
+}
+
+export interface TicketDetails {
+  ticketId: string;
+  openedAt: string;
+  requester: string;
+  fromDriver: boolean;
+  topicName: string;
+  subject: string;
+  status: TicketStatus;
+  priority: TicketPriority;
+  assigneeName: string;
+  updatedAt: string;
+}
+
+export interface ThreadRow {
+  messageId: string;
+  at: string;
+  author: string;
+  text: string;
+  fromRequester: boolean;
+}
+
+export interface Owners {
+  driver: string | null;
+  rider: string | null;
+}
+
+export type Platform = "android" | "ios" | "web";
+
+export interface Messaging_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface Messaging_Name {
   name: string;
 }
 
@@ -1980,6 +2192,8 @@ export type CityCitiesSort = "name" | "nameDesc" | "code" | "codeDesc";
 
 export type RegionRegionsSort = "name" | "nameDesc" | "country" | "countryDesc";
 
+export type TicketTicketsSort = "updatedAtDesc";
+
 export type BaseBasesSort = "name" | "nameDesc" | "address" | "addressDesc";
 
 export type EmployeeStaffSort = "name" | "nameDesc" | "status" | "statusDesc";
@@ -2118,6 +2332,53 @@ export interface PreparedCityAdd {
 
 export interface PreparedCityChange {
   r: RegionState;
+}
+
+export interface PreparedAnnouncementPublish {
+  names: BaseNames;
+  by: Messaging_Name;
+}
+
+export interface PreparedAnnouncement_fanout1Step {
+  _rows: Page<DriverRef>;
+}
+
+export interface PreparedAnnouncement_fanout2Step {
+  _rows: Page<NewsRef>;
+}
+
+export interface PreparedAnnouncement_fanout3Step {
+  _rows: Page<NewsRef>;
+}
+
+export interface PreparedBulletinPost {
+  by: Messaging_Name;
+}
+
+export interface PreparedDriverReply {
+  by: Messaging_Name;
+}
+
+export interface PreparedTicketAsk {
+  t: Messaging_Name;
+  who: Messaging_Name;
+}
+
+export interface PreparedTicketAskAsRider {
+  t: Messaging_Name;
+  who: Messaging_Name;
+}
+
+export interface PreparedTicketTake {
+  by: Messaging_Name;
+}
+
+export interface PreparedTicketAssign {
+  e: Messaging_Name;
+}
+
+export interface PreparedTicketAnswer {
+  by: Messaging_Name;
 }
 
 export interface PreparedBaseOpen {
@@ -2734,6 +2995,14 @@ export interface CardFormProps {
 export interface PointInputProps<V> {
   value: V;
   onChange(value: V): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface PushTokenProps {
+  value: string;
+  onChange(value: string): void;
   error?: string;
   caption?: string;
   rr: RR;

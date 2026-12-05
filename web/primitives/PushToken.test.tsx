@@ -1,0 +1,41 @@
+// Fareline's PushToken: the device's token for notifications.
+import { render, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { primitives as std } from "@tycheg/reasonr-std-ui";
+import own from "virtual:reasonr/primitives";
+import type { RR } from "@tycheg/reasonr-runtime";
+import PushToken, { deviceToken, storageKey } from "./PushToken";
+
+const rr: RR = { root: { "data-rr": "x" }, submit: {}, open: {}, more: {}, input: () => ({}), result: () => ({}), item: () => ({}) };
+
+function memory() {
+  const m = new Map<string, string>();
+  return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), m };
+}
+
+describe("Fareline PushToken", () => {
+  it("is the platform's primitive", () => {
+    expect(std.PushToken).toBeUndefined();
+    expect({ ...std, ...own }.PushToken).toBe(PushToken);
+  });
+
+  it("makes the device's token once and keeps it", () => {
+    const s = memory();
+    const first = deviceToken(s);
+    expect(first).toMatch(/^web-[0-9a-f]{24}$/);
+    expect(deviceToken(s)).toBe(first);
+    expect(s.m.get(storageKey)).toBe(first);
+  });
+
+  it("fills the form with the device's token without a push key", async () => {
+    window.localStorage.removeItem(storageKey);
+    const onChange = vi.fn();
+    render(<PushToken value="" onChange={onChange} rr={rr} />);
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith(expect.stringMatching(/^web-/)));
+  });
+
+  it("shows the token it has", () => {
+    const { getByText } = render(<PushToken value="web-0123456789abcdef01234567" onChange={vi.fn()} rr={rr} />);
+    expect(getByText("This device: web-0123456789abcdef0123…")).toBeTruthy();
+  });
+});
