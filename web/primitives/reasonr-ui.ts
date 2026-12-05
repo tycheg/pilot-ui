@@ -69,6 +69,12 @@ export interface RideDetails {
   reason: string;
 }
 
+export interface PhoneRide {
+  rideId: string | null;
+  status: RideStatus | null;
+  riderName: string;
+}
+
 export interface RideEvent {
   name: string;
   text: string;
@@ -327,6 +333,10 @@ export interface JobCell {
   cell: unknown | null;
 }
 
+export interface JobUnit {
+  unitId: string | null;
+}
+
 export interface JobEvent {
   name: string;
   text: string;
@@ -365,6 +375,10 @@ export interface UnitSpot {
   state: UnitState;
   lat: number;
   lon: number;
+}
+
+export interface UnitJob {
+  jobId: string | null;
 }
 
 export interface UnitLabel {
@@ -516,6 +530,13 @@ export interface Drivers_RoleGrants {
 
 export interface Drivers_Label {
   name: string;
+}
+
+export interface PhoneDriver {
+  driverId: string | null;
+  name: string;
+  callSign: string;
+  phone: string;
 }
 
 export interface Drivers_Labels {
@@ -1295,6 +1316,11 @@ export interface Riders_RiderTerms {
   lastPayment: string;
 }
 
+export interface PhoneRider {
+  riderId: string | null;
+  name: string;
+}
+
 export interface PointsEvent {
   name: string;
   text: string;
@@ -1323,6 +1349,262 @@ export interface VoucherRow {
 export interface VoucherTerms {
   number: string;
   discount: number;
+}
+
+export type DeskStatus = "offline" | "starting" | "away" | "available" | "ringing" | "dialing" | "talking" | "adding" | "conference" | "handingOff";
+
+export interface AgentRow {
+  agentId: string;
+  name: string;
+  extension: string;
+  queueName: string;
+  desk: DeskStatus;
+  enlisted: boolean;
+}
+
+export interface AgentDetails {
+  agentId: string;
+  agentName: string;
+  agentExtension: string;
+  agentQueues: Array<string>;
+  queueName: string;
+  desk: DeskStatus;
+  enlisted: boolean;
+  employed: boolean;
+}
+
+export interface AgentOption {
+  agentId: string;
+  name: string;
+}
+
+export interface Desk {
+  agentId: string;
+  name: string;
+  extension: string;
+  enlisted: boolean;
+  desk: DeskStatus;
+  inQueue: string | null;
+  queueName: string;
+  takeBookings: boolean;
+  takeRiders: boolean;
+  takeDrivers: boolean;
+  answerAutomatically: boolean;
+  ringing: boolean;
+  callerName: string;
+  callerPhone: string;
+  callerLine: string;
+  callerHasRide: boolean;
+  waiting: number;
+  notice: string;
+}
+
+export interface DeskParty {
+  channelId: string;
+  name: string;
+  phone: string;
+  lineName: string;
+  rideKnown: boolean;
+}
+
+export type CallStatus = "incoming" | "riderMenu" | "confirmCancel" | "withDriverMenu" | "driverMenu" | "calling" | "queued" | "offered" | "withAgent" | "connecting" | "dialingPeer" | "direct" | "ending" | "ended";
+
+export interface CallRow {
+  callId: string;
+  startedAt: string;
+  direction: Direction;
+  party: Party;
+  name: string;
+  phone: string;
+  lineName: string;
+  status: CallStatus;
+  agentName: string;
+  outcome: string;
+}
+
+export interface CallDetails {
+  callId: string;
+  startedAt: string;
+  direction: Direction;
+  party: Party;
+  name: string;
+  phone: string;
+  lineName: string;
+  status: CallStatus;
+  menu: Menu;
+  agentName: string;
+  queuedAt: string | null;
+  answeredAt: string | null;
+  endedAt: string | null;
+  outcome: string;
+}
+
+export interface CallEvent {
+  name: string;
+  text: string;
+  at: string;
+  args: Record<string, string>;
+}
+
+export interface CallBrief {
+  callId: string | null;
+  party: Party;
+  name: string;
+  phone: string;
+  lineName: string;
+  rideKnown: boolean;
+  channelId: string | null;
+}
+
+export interface Waiting {
+  callId: string;
+  party: Party;
+  line: string | null;
+  withRide: boolean;
+  toAgent: string | null;
+  toQueue: string | null;
+  since: string;
+}
+
+export interface FreeAgent {
+  agentId: string;
+  name: string;
+  since: string;
+  queue: string | null;
+  bookings: boolean;
+  riders: boolean;
+  drivers: boolean;
+  autoAnswer: boolean;
+}
+
+export interface QueueRules {
+  queueId: string;
+  lines: Array<LineRule>;
+  drivers: boolean;
+}
+
+export interface QueueNow {
+  waiting: number;
+  free: number;
+}
+
+export interface LineRow {
+  lineId: string;
+  name: string;
+  number: string;
+  callBack: boolean;
+  archived: boolean;
+}
+
+export interface LineDetails {
+  lineId: string;
+  lineName: string;
+  lineNumber: string;
+  lineGreeting: string;
+  callsBack: boolean;
+  archived: boolean;
+}
+
+export interface LineOfNumber {
+  lineId: string | null;
+  name: string;
+  number: string;
+  greeting: string;
+  callBack: boolean;
+}
+
+export interface LineOption {
+  lineId: string;
+  name: string;
+}
+
+export interface QueueRow {
+  queueId: string;
+  name: string;
+  lines: number;
+  drivers: boolean;
+  autoAnswer: boolean;
+  archived: boolean;
+}
+
+export interface QueueDetails {
+  queueId: string;
+  queueName: string;
+  queueLines: Array<LineRule>;
+  takeDrivers: boolean;
+  answerAutomatically: boolean;
+  archived: boolean;
+}
+
+export interface QueueOption {
+  queueId: string;
+  name: string;
+}
+
+export interface Name {
+  name: string;
+}
+
+export interface RecordingRow {
+  recordingId: string;
+  startedAt: string;
+  agentName: string;
+  callName: string;
+  seconds: number;
+  audio: unknown | null;
+}
+
+export interface Telephony_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export interface DriverOption {
+  driverId: string;
+  name: string;
+}
+
+export type Party = "unknown" | "rider" | "driver" | "agent";
+
+export type Direction = "incoming" | "outgoing";
+
+export type Menu = "plain" | "cancelRide" | "callDriver" | "callRider";
+
+export type Purpose = "office" | "toDriver" | "toRider" | "callback";
+
+export interface Caller {
+  party: Party;
+  rider: string | null;
+  driver: string | null;
+  name: string;
+  ride: string | null;
+  menu: Menu;
+}
+
+export interface Peer {
+  party: Party;
+  name: string;
+  phone: string;
+}
+
+export interface LineRule {
+  line: string;
+  bookings: boolean;
+  riders: boolean;
+}
+
+export interface CallerRide {
+  ride: string | null;
+  booked: boolean;
+  riderName: string;
+}
+
+export interface RideDriver {
+  driver: string | null;
+}
+
+export interface DriverRide {
+  ride: string | null;
 }
 
 export interface Account {
@@ -1380,6 +1662,12 @@ export type SurchargeSurchargesSort = "name" | "nameDesc";
 export type ScheduledSurgeSurgesSort = "name" | "nameDesc";
 
 export type RiderRidersSort = "joinedAtDesc" | "name" | "nameDesc" | "points" | "pointsDesc";
+
+export type CallCallsSort = "startedAtDesc" | "startedAt";
+
+export type PhoneLineLinesSort = "name" | "nameDesc";
+
+export type CallQueueQueuesSort = "name" | "nameDesc";
 
 export interface PreparedRideRequest {
   from: Array<Booking_Place>;
@@ -1485,6 +1773,60 @@ export interface PreparedCardAdd {
 
 export interface PreparedRiderSavePlace {
   found: Array<SavedPlace>;
+}
+
+export interface PreparedAgentEnlist {
+  first: LineOfNumber;
+}
+
+export interface PreparedAgentSettings {
+  first: LineOfNumber;
+}
+
+export interface PreparedAgentDial {
+  who: Caller;
+}
+
+export interface PreparedAgentCallDriver {
+  other: Peer;
+}
+
+export interface PreparedChannelParked {
+  dialed: LineOfNumber;
+  who: Caller;
+  other: Peer;
+}
+
+export interface PreparedChannelDtmf {
+  who: Caller;
+  other: Peer;
+}
+
+export interface PreparedCallRequestRiderCallsDriver {
+  mine: Peer;
+  who: Caller;
+  other: Peer;
+  dialed: LineOfNumber;
+}
+
+export interface PreparedCallRequestRiderCallsOffice {
+  mine: Peer;
+  who: Caller;
+  other: Peer;
+  dialed: LineOfNumber;
+}
+
+export interface PreparedCallRequestDriverCallsRider {
+  mine: Peer;
+  who: Caller;
+  other: Peer;
+  dialed: LineOfNumber;
+}
+
+export interface PreparedCallRequestDriverCallsOffice {
+  mine: Peer;
+  who: Caller;
+  dialed: LineOfNumber;
 }
 
 export interface ScopeOfAllDrivers {
@@ -2023,5 +2365,14 @@ export interface PointInputProps<V> {
   onChange(value: V): void;
   error?: string;
   caption?: string;
+  rr: RR;
+}
+
+export interface SoftphoneProps<V> {
+  data: V;
+  loading: boolean;
+  caption?: string;
+  extension: (row: V) => string;
+  desk: (row: V) => string;
   rr: RR;
 }
