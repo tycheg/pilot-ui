@@ -29,7 +29,7 @@ export interface Billing_AccountDetails {
   rides: number;
 }
 
-export interface AccountOption {
+export interface Billing_AccountOption {
   accountId: string;
   name: string;
 }
@@ -148,7 +148,7 @@ export interface MemberProfile {
   manager: boolean;
 }
 
-export interface AccountName {
+export interface Booking_AccountName {
   name: string;
 }
 
@@ -1422,6 +1422,10 @@ export interface AgentDayRow {
   missed: number;
   talkSeconds: number;
   booked: number;
+  shiftMinutes: number;
+  availableMinutes: number;
+  awayMinutes: number;
+  awayTimes: number;
 }
 
 export interface LineDayKey {
@@ -1438,6 +1442,8 @@ export interface LineDayRow {
   abandoned: number;
   cancelledByPhone: number;
 }
+
+export type AgentMode = "off" | "available" | "away";
 
 export interface DeskDayKey {
   desk: string;
@@ -1488,6 +1494,29 @@ export interface RideDayRow {
   completed: number;
   cancelled: number;
   revenue: string;
+}
+
+export interface RideLineRow {
+  rideId: string;
+  completedAt: string;
+  pickupAt: string;
+  riderName: string;
+  pickup: string;
+  dropoff: string;
+  classCode: string;
+  miles: string;
+  minutes: number;
+  fare: string;
+  driver: string;
+}
+
+export interface Reporting_AccountName {
+  name: string;
+}
+
+export interface Reporting_AccountOption {
+  accountId: string;
+  name: string;
 }
 
 export interface PassDayKey {
