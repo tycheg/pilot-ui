@@ -3,6 +3,146 @@
 
 import type { Item, Page, RowItem, RR } from "@tycheg/reasonr-runtime";
 
+export interface Billing_AccountRow {
+  accountId: string;
+  name: string;
+  callSign: string;
+  deskName: string;
+  balance: string;
+  funded: boolean;
+  pass: PassState;
+}
+
+export interface Billing_AccountDetails {
+  accountId: string;
+  name: string;
+  callSign: string;
+  deskName: string;
+  balance: string;
+  balanceLimit: string;
+  funded: boolean;
+  pass: PassState;
+  passName: string;
+  passPrice: string;
+  passPercent: string;
+  passUntil: string | null;
+  rides: number;
+}
+
+export interface AccountOption {
+  accountId: string;
+  name: string;
+}
+
+export interface CategoryRow {
+  categoryId: string;
+  name: string;
+  cash: boolean;
+  credit: boolean;
+  debit: boolean;
+  archived: boolean;
+}
+
+export interface CategoryDetails {
+  categoryId: string;
+  categoryName: string;
+  isCash: boolean;
+  credits: boolean;
+  debits: boolean;
+  archived: boolean;
+}
+
+export interface CategoryOption {
+  categoryId: string;
+  name: string;
+}
+
+export interface CategoryOf {
+  found: boolean;
+  name: string;
+  cash: boolean;
+  credit: boolean;
+  debit: boolean;
+}
+
+export interface DeskRow {
+  deskId: string;
+  name: string;
+  cash: string;
+}
+
+export interface DeskDetails {
+  deskId: string;
+  name: string;
+  cash: string;
+}
+
+export interface EntryRow {
+  entryId: string;
+  at: string;
+  kind: EntryKind;
+  amount: string;
+  balance: string;
+  category: string;
+  note: string;
+  fare: string;
+  commission: string;
+  byName: string;
+}
+
+export interface OfferRow {
+  offerId: string;
+  name: string;
+  hours: number;
+  price: string;
+  percent: string;
+  archived: boolean;
+}
+
+export interface OfferDetails {
+  offerId: string;
+  offerName: string;
+  offerHours: number;
+  offerPrice: string;
+  offerPercent: string;
+  archived: boolean;
+}
+
+export interface OfferOf {
+  found: boolean;
+  name: string;
+  hours: number;
+  price: string;
+  percent: string;
+}
+
+export interface Billing_RoleGrants {
+  permissions: Array<string>;
+  scopes: Array<string>;
+}
+
+export type Billing_PayBy = "cash" | "card" | "account";
+
+export type EntryKind = "ride" | "pass" | "topUp" | "deposit" | "payout" | "adjustment";
+
+export type PassState = "noPass" | "taken" | "running";
+
+export interface ClassCommission {
+  classCode: string;
+  percent: string;
+  minFare: string;
+}
+
+export interface TermsView {
+  cardFee: string;
+  balanceLimit: string;
+  commissions: Array<ClassCommission>;
+}
+
+export interface Billing_Name {
+  name: string;
+}
+
 export interface MemberProfile {
   account: string | null;
   manager: boolean;
@@ -34,7 +174,7 @@ export interface RideRow {
   classCode: string;
   fare: string;
   status: RideStatus;
-  payBy: PayBy;
+  payBy: Booking_PayBy;
   payment: RidePayment;
   driver: string;
   bookedAt: string;
@@ -59,7 +199,7 @@ export interface RideDetails {
   extras: Array<Booking_Extra>;
   note: string;
   status: RideStatus;
-  payBy: PayBy;
+  payBy: Booking_PayBy;
   payment: RidePayment;
   paymentNote: string;
   accountName: string;
@@ -110,7 +250,7 @@ export interface ClassOption {
 
 export type Booking_Extra = "childSeat" | "booster" | "pet" | "luggage";
 
-export type PayBy = "cash" | "card" | "account";
+export type Booking_PayBy = "cash" | "card" | "account";
 
 export type RidePayment = "cash" | "account" | "authorizing" | "authorized" | "declined" | "paid" | "failed" | "released";
 
@@ -150,7 +290,7 @@ export interface ClassFare {
 
 export interface BookingDefaults {
   vehicleClass: string;
-  paidBy: PayBy;
+  paidBy: Booking_PayBy;
   usePoints: string;
 }
 
@@ -183,7 +323,7 @@ export interface Booking_MemberTerms {
 
 export type AccountStatus = "active" | "blocked";
 
-export interface AccountRow {
+export interface Corporate_AccountRow {
   accountId: string;
   name: string;
   balance: string;
@@ -194,7 +334,7 @@ export interface AccountRow {
   openedAt: string;
 }
 
-export interface AccountDetails {
+export interface Corporate_AccountDetails {
   accountId: string;
   accountName: string;
   contactEmail: string;
@@ -430,7 +570,7 @@ export interface IdDocument {
   photo: unknown;
 }
 
-export interface DriverRow {
+export interface Drivers_DriverRow {
   driverId: string;
   name: string;
   phone: string;
@@ -1016,6 +1156,10 @@ export interface Organization_Labels {
   names: Array<string>;
 }
 
+export interface EmployeeName {
+  name: string;
+}
+
 export type CardStatus = "adding" | "active" | "declined" | "removed";
 
 export interface CardRow {
@@ -1074,6 +1218,17 @@ export interface Wallet {
 export interface Payments_RoleGrants {
   permissions: Array<string>;
   scopes: Array<string>;
+}
+
+export type TopUpStatus = "charging" | "paid" | "declined";
+
+export interface TopUpRow {
+  topUpId: string;
+  at: string;
+  amount: string;
+  cardLabel: string;
+  status: TopUpStatus;
+  reason: string;
 }
 
 export interface BandRow {
@@ -1227,6 +1382,99 @@ export interface Amount {
   amount: string;
 }
 
+export interface BaseDayKey {
+  base: string;
+  day: string;
+}
+
+export interface BaseName {
+  name: string;
+}
+
+export interface Reporting_BaseOption {
+  baseId: string;
+  name: string;
+}
+
+export interface BaseDayRow {
+  title: string;
+  day: string;
+  baseName: string;
+  rides: number;
+  fares: string;
+  commission: string;
+  earned: string;
+  deposits: string;
+  payouts: string;
+  minutes: number;
+}
+
+export interface AgentDayKey {
+  agent: string;
+  day: string;
+}
+
+export interface AgentDayRow {
+  title: string;
+  day: string;
+  agentName: string;
+  answered: number;
+  missed: number;
+  talkSeconds: number;
+  booked: number;
+}
+
+export interface LineDayKey {
+  line: string;
+  day: string;
+}
+
+export interface LineDayRow {
+  title: string;
+  day: string;
+  lineName: string;
+  calls: number;
+  talked: number;
+  abandoned: number;
+  cancelledByPhone: number;
+}
+
+export interface DeskDayKey {
+  desk: string;
+  day: string;
+  category: string;
+}
+
+export interface DeskDayRow {
+  title: string;
+  day: string;
+  category: string;
+  taken: string;
+  paid: string;
+  handedOver: string;
+  entries: number;
+}
+
+export interface NewDriverRow {
+  driverId: string;
+  name: string;
+  callSign: string;
+  baseName: string;
+  approvedAt: string | null;
+  rides: number;
+  lastRideAt: string | null;
+}
+
+export interface Reporting_Week {
+  rides: number;
+  fares: string;
+  commission: string;
+  passes: string;
+  earned: string;
+  minutes: number;
+  days: Array<Reporting_DriverRow>;
+}
+
 export interface DayClass {
   day: string;
   classCode: string;
@@ -1242,9 +1490,69 @@ export interface RideDayRow {
   revenue: string;
 }
 
+export interface PassDayKey {
+  pass: string;
+  day: string;
+}
+
+export interface PassDayRow {
+  title: string;
+  day: string;
+  pass: string;
+  sold: number;
+  revenue: string;
+}
+
 export interface Reporting_RoleGrants {
   permissions: Array<string>;
   scopes: Array<string>;
+}
+
+export interface Tally {
+  rides: number;
+  ahead: number;
+  cash: number;
+  card: number;
+  account: number;
+  fares: string;
+  commission: string;
+  passes: string;
+  topUps: string;
+  deposits: string;
+  payouts: string;
+  earned: string;
+  declined: number;
+  lapsed: number;
+  unconfirmed: number;
+  minutes: number;
+}
+
+export interface DriverPeriod {
+  driver: string;
+  day: string;
+}
+
+export interface Reporting_DriverRow {
+  title: string;
+  day: string;
+  driverName: string;
+  callSign: string;
+  rides: number;
+  ahead: number;
+  cash: number;
+  card: number;
+  account: number;
+  fares: string;
+  commission: string;
+  passes: string;
+  topUps: string;
+  deposits: string;
+  payouts: string;
+  earned: string;
+  declined: number;
+  lapsed: number;
+  unconfirmed: number;
+  minutes: number;
 }
 
 export interface PromoRow {
@@ -1541,7 +1849,7 @@ export interface QueueOption {
   name: string;
 }
 
-export interface Name {
+export interface Telephony_Name {
   name: string;
 }
 
@@ -1611,6 +1919,8 @@ export interface Account {
   name: string | null;
 }
 
+export type LedgerCategoryCategoriesSort = "name" | "nameDesc";
+
 export type RideRidesSort = "bookedAtDesc" | "bookedAt" | "riderName" | "riderNameDesc" | "classCode" | "classCodeDesc" | "fare" | "fareDesc" | "status" | "statusDesc";
 
 export type BusinessAccountAccountsSort = "name" | "nameDesc" | "openedAtDesc" | "balance" | "balanceDesc";
@@ -1668,6 +1978,30 @@ export type CallCallsSort = "startedAtDesc" | "startedAt";
 export type PhoneLineLinesSort = "name" | "nameDesc";
 
 export type CallQueueQueuesSort = "name" | "nameDesc";
+
+export interface PreparedAccountCredit {
+  c: CategoryOf;
+  by: Billing_Name;
+}
+
+export interface PreparedAccountDebit {
+  c: CategoryOf;
+  by: Billing_Name;
+}
+
+export interface PreparedAccountTakePass {
+  o: OfferOf;
+}
+
+export interface PreparedCashDeskDeposit {
+  c: CategoryOf;
+  by: Billing_Name;
+}
+
+export interface PreparedCashDeskPayout {
+  c: CategoryOf;
+  by: Billing_Name;
+}
 
 export interface PreparedRideRequest {
   from: Array<Booking_Place>;
@@ -1768,6 +2102,14 @@ export interface PreparedBaseChange {
 }
 
 export interface PreparedCardAdd {
+  w: Wallet;
+}
+
+export interface PreparedCardAddDriverCard {
+  w: Wallet;
+}
+
+export interface PreparedTopUpCharge {
   w: Wallet;
 }
 
