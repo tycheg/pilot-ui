@@ -137,6 +137,17 @@ export interface QuoteRow {
   dropoffAddress: string;
 }
 
+export interface ClassFare {
+  code: string;
+  label: string;
+}
+
+export interface BookingDefaults {
+  vehicleClass: string;
+  paidBy: PayBy;
+  usePoints: string;
+}
+
 export interface Booking_RiderTerms {
   known: boolean;
   blocked: boolean;
@@ -144,6 +155,8 @@ export interface Booking_RiderTerms {
   phone: string;
   points: string;
   discount: number;
+  lastClass: string;
+  lastPayment: string;
 }
 
 export interface Booking_PromoTerms {
@@ -1278,6 +1291,8 @@ export interface Riders_RiderTerms {
   phone: string;
   points: string;
   discount: number;
+  lastClass: string;
+  lastPayment: string;
 }
 
 export interface PointsEvent {
@@ -1536,6 +1551,13 @@ export interface SectionProps {
   rr: RR;
 }
 
+export interface WithProps<V> {
+  data: V;
+  loading: boolean;
+  caption?: string;
+  rr: RR;
+}
+
 export interface TableProps<Row> {
   data: Page<Row>;
   loadMore(): void;
@@ -1577,6 +1599,16 @@ export interface CardProps<V> {
   rr: RR;
 }
 
+export interface OpenAsProps<V> {
+  data: V;
+  loading: boolean;
+  caption?: string;
+  inApp: string;
+  user: (row: V) => string;
+  label: (row: V) => string;
+  rr: RR;
+}
+
 export interface TimelineProps<Row> {
   data: Page<Row> | Array<Row>;
   loadMore(): void;
@@ -1599,6 +1631,7 @@ export interface MapProps<Row> {
   label: (row: Row) => string;
   live: boolean;
   cluster: boolean;
+  fill: boolean;
   onOpen(row: Row): void;
   rr: RR;
 }
@@ -1834,6 +1867,14 @@ export interface TimeInputProps {
 }
 
 export interface DateTimeInputProps {
+  value: string;
+  onChange(value: string): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface WhenInputProps {
   value: string;
   onChange(value: string): void;
   error?: string;
