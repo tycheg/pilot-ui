@@ -8,6 +8,7 @@ The UI developers' part: implementations of the model's own primitives. `web/` i
 | Own `PointInput`, declared by the model (`primitives/map.rr`): a point chosen on the map (MapLibre GL, the app's tiles), such as a city's center or a base's place | `web/primitives/PointInput.tsx`, `pointMap.tsx` |
 | Own `CardForm`, declared by the model (`primitives/card.rr`): a card for Stripe — in test mode one of Stripe's test cards | `web/primitives/CardForm.tsx` |
 | Own `Softphone`, declared by the model (`primitives/softphone.rr`): the agent's phone in the browser (JsSIP) — registered with the PBX over SIP on a WebSocket as the agent's extension, it answers the PBX's ring into the agent's conference over WebRTC. The PBX is `VITE_PBX_WS` (`ws://<the page's host>:5066`), the SIP domain `VITE_PBX_DOMAIN` (`fareline.local`) and the agents' password `VITE_PBX_PASSWORD` at build time; without a microphone it answers to listen | `web/primitives/Softphone.tsx` |
+| Own `PushToken`, declared by the model (`primitives/push.rr`): the device's token for notifications — the browser's push subscription with the company's push key `VITE_PUSH_KEY` (a VAPID public key) and the app's service worker; without them a token the device keeps (`localStorage`), which the model's `Push` fake takes | `web/primitives/PushToken.tsx` |
 | Primitive interfaces generated from the model (`reasonr build --ui-types`) | `web/primitives/reasonr-ui.ts` |
 
 ```sh
