@@ -2606,6 +2606,7 @@ export interface MapProps<Row> {
   live: boolean;
   cluster: boolean;
   fill: boolean;
+  size: number;
   onOpen(row: Row): void;
   rr: RR;
 }
