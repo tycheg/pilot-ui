@@ -1,11 +1,13 @@
 import { Button as TButton } from "@theya/shadcn/ui/button";
-import { Errors, type Any } from "./ui";
+import { useContext } from "react";
+import { Errors, MainAction, type Any } from "./ui";
 
 /** A command in one tap: its errors show under the button. */
 export default function Button(p: Any) {
+  const main = useContext(MainAction);
   return (
     <span {...p.rr.root} className="flex flex-col gap-1">
-      <TButton appearance="tonal" tone="neutral" fullWidth loading={p.busy} {...p.rr.submit} onClick={() => void p.submit()}>
+      <TButton appearance={main ? "filled" : "tonal"} tone={main ? undefined : "neutral"} size={main ? "xl" : undefined} fullWidth loading={p.busy} {...p.rr.submit} onClick={() => void p.submit()}>
         {p.caption}
       </TButton>
       <Errors errors={p.errors} names={p.errorNames} />

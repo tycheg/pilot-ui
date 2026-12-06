@@ -5,11 +5,11 @@
 // it is paid, the options folded away, and one button: Request <class>.
 // Every input stays mounted (folded ones hidden), so a form filled from
 // outside — a test, a pick of a saved place — shows its step.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@theya/shadcn/ui/button";
 import { ListItem } from "@theya/shadcn/ui/list-item";
 import { NavArrowDown, NavArrowLeft, NavArrowUp, Search } from "iconoir-react";
-import type { Item } from "@tycheg/reasonr-runtime";
+import { ScreenContext, type Item } from "@tycheg/reasonr-runtime";
 import { useRide } from "./ride";
 import type { Point } from "./mapview";
 import { Errors, type Any } from "./ui";
@@ -29,8 +29,14 @@ const geolocate = (): Promise<Point | null> =>
     );
   });
 
+/** The rider's profile: a booking before signing up leads there. */
+const profileScreen = "Riders.RiderAccount";
+
 export default function RideRequest(p: Any) {
   const ride = useRide();
+  // The screen, if any (tests render the request alone).
+  const env = useContext(ScreenContext);
+  const signUp = ((p.errorNames ?? []) as string[]).includes("signUpFirst") && profileScreen in (env?.manifest?.screens ?? {});
   const values = (p.values ?? {}) as Record<string, unknown>;
   const pickup = (values.pickupAddress as string) ?? "";
   const dropoff = (values.dropoffAddress as string) ?? "";
@@ -186,6 +192,11 @@ export default function RideRequest(p: Any) {
 
       <div className={step === "ride" ? "flex flex-col gap-2" : "hidden"}>
         <Errors errors={p.errors} names={p.errorNames} />
+        {signUp && (
+          <Button appearance="tonal" tone="neutral" fullWidth onClick={() => env?.navigate(profileScreen, {})}>
+            Create your profile
+          </Button>
+        )}
         <Button fullWidth size="xl" loading={p.busy} {...p.rr.submit} onClick={() => void p.submit()}>
           {label}
         </Button>

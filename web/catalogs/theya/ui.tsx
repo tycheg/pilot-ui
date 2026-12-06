@@ -1,6 +1,6 @@
 // Shared pieces of the rider catalog on Theya: errors with their UI
 // receipts (pilot plan F16), rows of a query result, field labels.
-import { useEffect, type ReactNode } from "react";
+import { createContext, useEffect, type ReactNode } from "react";
 import { receipt, type Item, type Page } from "@tycheg/reasonr-runtime";
 
 export type Any = Record<string, any>;
@@ -55,3 +55,6 @@ export function get(v: unknown, path?: string): unknown {
   if (!path) return v;
   return path.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Any)[k] : undefined), v);
 }
+
+/** The actions inside are the sheet's main one (the ride's summary: Done): a filled button. */
+export const MainAction = createContext(false);

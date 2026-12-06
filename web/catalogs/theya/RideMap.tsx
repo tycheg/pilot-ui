@@ -13,7 +13,7 @@ import { Phone } from "iconoir-react";
 import { useScreen, type Item } from "@tycheg/reasonr-runtime";
 import { RideMapView, type Point } from "./mapview";
 import { money, RideContext, type ClassOption, type RideCtx } from "./ride";
-import type { Any } from "./ui";
+import { MainAction, type Any } from "./ui";
 
 /** The app's screen of calls (Telephony): the ride sheet's call button opens it. */
 const callScreen = "Telephony.RiderCall";
@@ -90,7 +90,9 @@ function TripSheet({ trip, actions }: { trip: Any; actions: Item[] }) {
           Call
         </Button>
       )}
-      {actions.map((a) => <div key={a.key}>{a.node}</div>)}
+      <MainAction.Provider value={status === "completed" || status === "cancelled"}>
+        {actions.map((a) => <div key={a.key}>{a.node}</div>)}
+      </MainAction.Provider>
     </div>
   );
 }
@@ -124,7 +126,9 @@ export default function RideMap(p: Any) {
   );
   const pickup = riding ? point(trip.pickup) : points.pickup;
   const dropoff = riding ? point(trip.dropoff) : points.dropoff;
-  const car = riding && trip.carFound ? point({ lat: trip.carLat, lon: trip.carLon }) : undefined;
+  // The car is on the map while it comes and drives, not after.
+  const moving = ["assigned", "arrived", "onBoard"].includes(String(trip.status));
+  const car = riding && moving && trip.carFound ? point({ lat: trip.carLat, lon: trip.carLon }) : undefined;
   return (
     <RideContext.Provider value={ctx}>
       <div {...p.rr.root} className="fixed inset-x-0 top-0 bottom-[calc(64px+env(safe-area-inset-bottom))] mx-auto max-w-[480px] overflow-hidden">
