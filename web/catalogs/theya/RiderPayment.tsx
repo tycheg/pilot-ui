@@ -3,11 +3,11 @@
 // business portal, so the rider app does not offer the account.
 import { ToggleGroup, ToggleGroupItem } from "@theya/shadcn/ui/toggle-group";
 import { Cash, CreditCard } from "iconoir-react";
-import type { Any } from "./ui";
+import type { Booking_PayBy, RiderPaymentProps } from "../../primitives/reasonr-ui";
 
-export default function RiderPayment({ value, onChange, rr }: Any) {
+export default function RiderPayment({ value, onChange, rr }: RiderPaymentProps) {
   return (
-    <ToggleGroup {...rr.root} type="single" aria-label="Payment" value={(value as string) ?? ""} onValueChange={(v: string) => v && onChange(v)} className="w-full">
+    <ToggleGroup {...rr.root} type="single" aria-label="Payment" value={value ?? ""} onValueChange={(v: string) => v && onChange(v as Booking_PayBy)} className="w-full">
       <ToggleGroupItem value="cash" className="flex-1 gap-2">
         <Cash aria-hidden="true" /> Cash
       </ToggleGroupItem>

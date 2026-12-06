@@ -1,16 +1,21 @@
-// A state as a badge: the first state is neutral, the last a success, a
-// cancellation or a failure a danger, the rest in progress.
+// A state as a badge: the first state is neutral, the last that is not a
+// failure a success, a cancellation or a failure a danger, the rest in
+// progress.
 import { Badge } from "@theya/shadcn/ui/badge";
-import { useLabel, type RR } from "@tycheg/reasonr-runtime";
+import { useLabel } from "@tycheg/reasonr-runtime";
 import { useValues } from "./values";
+import type { StateBadgeProps } from "../../primitives/reasonr-ui";
 
 const bad = /cancel|declin|fail|reject|block|expired|lapsed|removed|archived/i;
 
-export default function StateBadge({ value, type, rr }: { value: unknown; type?: string; rr: RR }) {
+export default function StateBadge<E extends string>({ value, type, rr }: StateBadgeProps<E>) {
   const values = useValues(type);
   const label = useLabel();
   if (value === null || value === undefined) return null;
-  const i = values.findIndex((v) => v.value === value);
-  const tone = bad.test(String(value)) ? "danger" : i === values.length - 1 && i > 0 ? "success" : i <= 0 ? "neutral" : "info";
-  return <Badge {...rr.root} tone={tone as never}>{label(type, value as never)}</Badge>;
+  // The last state that is not a failure is the success: a ride's
+  // completed comes before its cancelled.
+  const good = values.filter((v) => !bad.test(v.value));
+  const i = good.findIndex((v) => v.value === value);
+  const tone = bad.test(String(value)) ? "danger" : i === good.length - 1 && i > 0 ? "success" : i <= 0 ? "neutral" : "info";
+  return <Badge {...rr.root} tone={tone as never}>{label(type, value)}</Badge>;
 }

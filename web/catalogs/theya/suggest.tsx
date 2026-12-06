@@ -3,21 +3,21 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ListItem } from "@theya/shadcn/ui/list-item";
 import { TextField } from "@theya/shadcn/ui/text-field";
-import type { Any } from "./ui";
+import type { Attrs } from "@tycheg/reasonr-runtime";
 
 export interface Option {
   value: string;
   label: string;
 }
 
-export function useSearch(find: (text: string) => Promise<Any[] | undefined>, toOption: (r: Any) => Option) {
+export function useSearch<R>(find: (text: string) => Promise<R[] | undefined>, toOption: (r: R) => Option) {
   const [options, setOptions] = useState<Option[]>([]);
   const seq = useRef(0);
   const search = async (text: string) => {
     const n = ++seq.current;
-    let rows: Any[];
+    let rows: R[];
     try {
-      rows = ((await find(text)) ?? []) as Any[];
+      rows = (await find(text)) ?? [];
     } catch {
       rows = []; // a search the caller may not run offers nothing
     }
@@ -28,7 +28,7 @@ export function useSearch(find: (text: string) => Promise<Any[] | undefined>, to
 
 /** A field with its options listed under it while it has focus. */
 export function SuggestField(p: {
-  attrs: Any;
+  attrs: Attrs;
   text: string;
   placeholder?: string;
   leading?: ReactNode;

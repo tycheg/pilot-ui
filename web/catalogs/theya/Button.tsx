@@ -1,9 +1,10 @@
 import { Button as TButton } from "@theya/shadcn/ui/button";
 import { useContext } from "react";
-import { Errors, MainAction, type Any } from "./ui";
+import type { ButtonProps } from "../../primitives/reasonr-ui";
+import { Errors, MainAction } from "./ui";
 
 /** A command in one tap: its errors show under the button. */
-export default function Button(p: Any) {
+export default function Button(p: ButtonProps) {
   const main = useContext(MainAction);
   return (
     <span {...p.rr.root} className="flex flex-col gap-1">

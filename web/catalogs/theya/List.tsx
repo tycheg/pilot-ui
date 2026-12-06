@@ -4,8 +4,9 @@
 import { Button } from "@theya/shadcn/ui/button";
 import { EmptyState } from "@theya/shadcn/ui/empty-state";
 import { ListItem } from "@theya/shadcn/ui/list-item";
-import { useT, type Item, type RowItem } from "@tycheg/reasonr-runtime";
-import { QueryErrors, rowsOf, type Any } from "./ui";
+import { useT, type Node } from "@tycheg/reasonr-runtime";
+import type { ListProps } from "../../primitives/reasonr-ui";
+import { QueryErrors, rowsOf } from "./ui";
 
 /** What an empty list of the rider app says, by its query: why it is empty and what to do. */
 const empties: Record<string, [string, string]> = {
@@ -15,21 +16,24 @@ const empties: Record<string, [string, string]> = {
   "Messaging.Ticket.MyRiderTickets": ["No requests", "Ask us about a ride, a payment or your account."],
 };
 
-function Empty({ node, fallback }: { node?: Any; fallback: string }) {
+function Empty({ node, fallback }: { node?: Node; fallback: string }) {
   const q = node?.bind ? `${node.bind.type}.${node.bind.method}` : "";
   const [title, description] = empties[q] ?? [fallback, ""];
   return <EmptyState title={title} description={description || undefined} className="py-10" />;
 }
 
-export default function List(p: Any) {
+/** The runtime also passes the layout node: the empty list says what its query lists. */
+export default function List<Row>(p: ListProps<Row> & { node?: Node }) {
   const rows = rowsOf(p.data);
   const t = useT();
-  const fields = (p.children ?? []) as RowItem<Any>[];
-  const actions = (p.rowActions ?? []) as RowItem<Any>[];
+  const fields = p.children;
+  const actions = p.rowActions ?? [];
+  const filters = p.filters ?? [];
+  const open = p.onOpen;
   return (
     <div {...p.rr.root} className="flex flex-col">
-      {(p.filters as Item[] | undefined)?.length ? (
-        <div className="flex flex-wrap gap-2 px-4 pb-2">{(p.filters as Item[]).map((f) => <div key={f.key}>{f.node}</div>)}</div>
+      {filters.length ? (
+        <div className="flex flex-wrap gap-2 px-4 pb-2">{filters.map((f) => <div key={f.key}>{f.node}</div>)}</div>
       ) : null}
       <QueryErrors errors={p.errors} />
       {!p.loading && rows.length === 0 && !p.errors?.length && <Empty node={p.node} fallback={t("empty")} />}
@@ -39,10 +43,10 @@ export default function List(p: Any) {
         const middle = last ? rest.slice(0, -1) : rest;
         return (
           <ListItem
-            key={row.$key}
+            key={i}
             {...p.rr.item(row)}
-            interactive={!!p.onOpen}
-            onClick={p.onOpen ? () => p.onOpen(row) : undefined}
+            interactive={!!open}
+            onClick={open ? () => open(row) : undefined}
             title={first?.render(row, i)}
             description={
               middle.length ? (

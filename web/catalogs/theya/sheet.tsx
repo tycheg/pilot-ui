@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { Button } from "@theya/shadcn/ui/button";
 import { Drawer, DrawerBody, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "@theya/shadcn/ui/drawer";
-import type { Item } from "@tycheg/reasonr-runtime";
 import { Fieldset } from "./fieldset";
-import { Errors, type Any } from "./ui";
+import type { EditProps } from "../../primitives/reasonr-ui";
+import { Errors } from "./ui";
 
-export function Sheet(p: Any & { danger?: boolean }) {
+/** Edit and Confirm take the same props: a command with its inputs. */
+export function Sheet(p: EditProps & { danger?: boolean }) {
   const [open, setOpen] = useState(false);
-  const fields = (p.children ?? []) as Item[];
+  const fields = p.children;
   const save = p.danger ? "Confirm" : "Save";
   return (
     <span {...p.rr.root} className="block">

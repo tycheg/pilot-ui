@@ -1,6 +1,7 @@
 // The time left to a moment, ticking, in digits of one width.
 import { useEffect, useState } from "react";
-import { useT, type RR } from "@tycheg/reasonr-runtime";
+import { useT } from "@tycheg/reasonr-runtime";
+import type { CountdownProps } from "../../primitives/reasonr-ui";
 
 export function left(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -10,7 +11,7 @@ export function left(ms: number): string {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
-export default function Countdown({ value, rr }: { value: unknown; rr: RR }) {
+export default function Countdown({ value, rr }: CountdownProps) {
   const t = useT();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -18,7 +19,7 @@ export default function Countdown({ value, rr }: { value: unknown; rr: RR }) {
     return () => clearInterval(id);
   }, []);
   if (!value) return null;
-  const ms = new Date(String(value)).getTime() - now;
+  const ms = new Date(value).getTime() - now;
   return (
     <span {...rr.root} className={"rr-num " + (ms <= 0 ? "text-[var(--color-text-text-danger)]" : "")}>
       {ms <= 0 ? t("overdue") : left(ms)}

@@ -6,8 +6,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@theya/shadcn/ui/button";
 import { Bell } from "iconoir-react";
-import type { Item } from "@tycheg/reasonr-runtime";
-import { Errors, TokenGate, type Any } from "./ui";
+import type { AlertsPromptProps } from "../../primitives/reasonr-ui";
+import { Errors, TokenGate } from "./ui";
 
 /** Where the device remembers the rider said Not now. */
 export const declinedKey = "fareline.alerts.declined";
@@ -20,24 +20,24 @@ const remembered = (): boolean => {
   }
 };
 
-export default function AlertsPrompt(p: Any) {
+export default function AlertsPrompt(p: AlertsPromptProps) {
   const [declined, setDeclined] = useState(remembered);
   const [justNow, setJustNow] = useState(false);
   // Turn on arms the token input: the device gives its token, then the
   // request goes (a test sets the token itself and taps the same button).
   const [armed, setArmed] = useState(false);
   const sent = useRef(false);
-  const token = (p.values as Record<string, unknown> | undefined)?.token;
+  const token = p.values.token;
   useEffect(() => {
     if (armed && token && !sent.current) {
       sent.current = true;
-      void p.submit().then((ok: boolean) => (sent.current = ok));
+      void p.submit().then((ok) => (sent.current = ok));
     }
   }, [armed, token]);
   const inputs = (
     <TokenGate.Provider value={{ armed }}>
       <div hidden>
-        {((p.children ?? []) as Item[]).map((c) => <div key={c.key}>{c.node}</div>)}
+        {p.children.map((c) => <div key={c.key}>{c.node}</div>)}
       </div>
     </TokenGate.Provider>
   );

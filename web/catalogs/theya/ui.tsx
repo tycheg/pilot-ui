@@ -3,12 +3,9 @@
 import { createContext, useEffect, type ReactNode } from "react";
 import { receipt, type Item, type Page } from "@tycheg/reasonr-runtime";
 
-export type Any = Record<string, any>;
-
 /** The rows of a query result: a page's items or a list. */
-export function rowsOf(data: unknown): Any[] {
-  const rows = (Array.isArray(data) ? data : ((data as Page<Any> | undefined)?.items ?? [])) as Any[];
-  return rows.map((r, i) => ({ ...r, $key: i }));
+export function rowsOf<Row>(data: Page<Row> | Row[] | undefined): Row[] {
+  return Array.isArray(data) ? data : (data?.items ?? []);
 }
 
 /** The nodes of items, each keyed. */
@@ -53,7 +50,28 @@ export function shown(v: unknown): boolean {
 /** The value of a field of a record, by a dotted path. */
 export function get(v: unknown, path?: string): unknown {
   if (!path) return v;
-  return path.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Any)[k] : undefined), v);
+  return path.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), v);
+}
+
+/**
+ * A link that opens its screen in the app: Theya's ListItem with an href
+ * drops onClick, so a tap would reload the page. A click with a modifier
+ * (a new tab) stays the browser's.
+ */
+export function InApp({ go, children }: { go(): void; children: ReactNode }) {
+  return (
+    <div
+      className="contents"
+      onClick={(e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (!(e.target as Element).closest("a[href]")) return;
+        e.preventDefault();
+        go();
+      }}
+    >
+      {children}
+    </div>
+  );
 }
 
 /** The actions inside are the sheet's main one (the ride's summary: Done): a filled button. */

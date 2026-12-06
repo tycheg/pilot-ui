@@ -1,6 +1,7 @@
-import { useLabel, type RR } from "@tycheg/reasonr-runtime";
+import { useLabel } from "@tycheg/reasonr-runtime";
+import type { TextProps } from "../../primitives/reasonr-ui";
 
-export default function Text({ value, type, rr }: { value: unknown; type?: string; rr: RR }) {
+export default function Text<T>({ value, type, rr }: TextProps<T>) {
   const label = useLabel();
-  return <span {...rr.root}>{label(type, value as never)}</span>;
+  return <span {...rr.root}>{label(type, value)}</span>;
 }

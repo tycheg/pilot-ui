@@ -2,13 +2,16 @@
 // matching ones as the user types; the chosen one shows by its label.
 import { useEffect, useRef, useState } from "react";
 import { SuggestField, useSearch } from "./suggest";
-import type { Any } from "./ui";
+import type { EntityPickerProps } from "../../primitives/reasonr-ui";
 
-export default function EntityPicker(p: Any) {
+export default function EntityPicker<R, K>(p: EntityPickerProps<R, K>) {
   const labels = useRef<Record<string, string>>({});
-  const toOption = (r: Any) => {
-    const o = { value: String(p.keyOf(r)), label: String(p.label(r)) };
+  const keys = useRef<Record<string, K>>({});
+  const toOption = (r: R) => {
+    const key = p.keyOf(r);
+    const o = { value: String(key), label: String(p.label(r)) };
     labels.current[o.value] = o.label;
+    keys.current[o.value] = key;
     return o;
   };
   const { options, search } = useSearch((text) => p.search(text), toOption);
@@ -30,7 +33,7 @@ export default function EntityPicker(p: Any) {
       }}
       onPick={(o) => {
         setText(null);
-        p.onChange(o.value);
+        p.onChange(keys.current[o.value]);
       }}
     />
   );

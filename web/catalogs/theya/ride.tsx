@@ -1,15 +1,8 @@
 // What the ride sheet's parts share: the points on the map, the pin mode,
 // the classes loaded for the request, the request's values.
 import { createContext, useContext } from "react";
+import type { RideOption } from "../../primitives/reasonr-ui";
 import type { Point } from "./mapview";
-
-export interface ClassOption {
-  code: string;
-  name: string;
-  fare: string | null;
-  surge: string;
-  minutes: number | null;
-}
 
 export interface RideCtx {
   /** The request's pickup and dropoff on the map. */
@@ -17,8 +10,8 @@ export interface RideCtx {
   /** The pin mode: the map moves under a fixed pin; none ends it. */
   setCenterPin(on?: (p: Point) => void): void;
   /** The classes the class options loaded, for the request's button. */
-  classes: ClassOption[];
-  setClasses(c: ClassOption[]): void;
+  classes: RideOption[];
+  setClasses(c: RideOption[]): void;
   /** The request's values: the class options reload when the trip changes. */
   values: Record<string, unknown>;
   setValues(v: Record<string, unknown>): void;

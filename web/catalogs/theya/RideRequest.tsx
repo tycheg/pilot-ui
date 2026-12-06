@@ -9,10 +9,11 @@ import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@theya/shadcn/ui/button";
 import { ListItem } from "@theya/shadcn/ui/list-item";
 import { NavArrowDown, NavArrowLeft, NavArrowUp, Search } from "iconoir-react";
-import { ScreenContext, type Item } from "@tycheg/reasonr-runtime";
+import { ScreenContext } from "@tycheg/reasonr-runtime";
 import { useRide } from "./ride";
 import type { Point } from "./mapview";
-import { Errors, type Any } from "./ui";
+import type { RideRequestProps } from "../../primitives/reasonr-ui";
+import { Errors } from "./ui";
 
 type Step = "start" | "search" | "ride" | "pin";
 
@@ -32,12 +33,12 @@ const geolocate = (): Promise<Point | null> =>
 /** The rider's profile: a booking before signing up leads there. */
 const profileScreen = "Riders.RiderAccount";
 
-export default function RideRequest(p: Any) {
+export default function RideRequest(p: RideRequestProps) {
   const ride = useRide();
   // The screen, if any (tests render the request alone).
   const env = useContext(ScreenContext);
-  const signUp = ((p.errorNames ?? []) as string[]).includes("signUpFirst") && profileScreen in (env?.manifest?.screens ?? {});
-  const values = (p.values ?? {}) as Record<string, unknown>;
+  const signUp = p.errorNames.includes("signUpFirst") && profileScreen in (env?.manifest?.screens ?? {});
+  const values = p.values;
   const pickup = (values.pickupAddress as string) ?? "";
   const dropoff = (values.dropoffAddress as string) ?? "";
   const both = !!pickup.trim() && !!dropoff.trim();
@@ -48,7 +49,7 @@ export default function RideRequest(p: Any) {
   // shows its ride and its button; the engine answers what is missing.
   const step: Step =
     chosen === "search" || chosen === "pin" ? chosen : pickup.trim() || dropoff.trim() ? "ride" : chosen === "ride" ? "search" : "start";
-  const fields = Object.fromEntries(((p.children ?? []) as Item[]).map((c) => [c.field ?? c.key, c]));
+  const fields = Object.fromEntries(p.children.map((c) => [c.field ?? c.key, c]));
   const place = (name: string): ReactNode => fields[name]?.node;
 
   // The values for the class options, which reload when the trip changes.
@@ -62,7 +63,7 @@ export default function RideRequest(p: Any) {
     const find = async (text: string): Promise<Point | undefined> => {
       if (!text.trim()) return undefined;
       try {
-        const found = ((await p.places(text)) ?? []) as { lat: number; lon: number }[];
+        const found = (await p.places(text)) ?? [];
         return found[0] ? { lat: found[0].lat, lon: found[0].lon } : undefined;
       } catch {
         return undefined;
@@ -79,7 +80,7 @@ export default function RideRequest(p: Any) {
     }
     ride?.setCenterPin(async (pt) => {
       try {
-        const at = ((await p.placeAt(pt.lat, pt.lon)) ?? []) as { label: string }[];
+        const at = (await p.placeAt(pt.lat, pt.lon)) ?? [];
         if (at[0]?.label) p.setValue("pickupAddress", at[0].label);
       } catch {
         // off the map: the pickup stays
@@ -95,7 +96,7 @@ export default function RideRequest(p: Any) {
     const here = await geolocate();
     if (!here) return;
     try {
-      const at = ((await p.placeAt(here.lat, here.lon)) ?? []) as { label: string }[];
+      const at = (await p.placeAt(here.lat, here.lon)) ?? [];
       if (at[0]?.label && !values.pickupAddress) p.setValue("pickupAddress", at[0].label);
     } catch {
       // no address there: the rider types it
@@ -179,7 +180,7 @@ export default function RideRequest(p: Any) {
           {options ? "Fewer options" : "Schedule, extras, promo"}
         </Button>
         <div className={options ? "flex flex-col gap-4" : "hidden"}>
-          {((p.children ?? []) as Item[])
+          {p.children
             .filter((c) => !main.includes(c.field ?? "") && c.field !== "pickupAddress" && c.field !== "dropoffAddress")
             .map((c) => (
               <div key={c.key} className="flex flex-col gap-1.5">

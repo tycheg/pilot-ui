@@ -1,8 +1,8 @@
 import { TextField } from "@theya/shadcn/ui/text-field";
-import type { Any } from "./ui";
+import type { NumberInputProps } from "../../primitives/reasonr-ui";
 
 /** A number: a decimal or a bigint goes as a string, the rest as a number. */
-export default function NumberInput({ value, onChange, error, type, rr }: Any) {
+export default function NumberInput({ value, onChange, error, type, rr }: NumberInputProps) {
   const asString = /^(decimal|bigint)\??$/.test(String(type));
   return (
     <TextField widthSize="full"

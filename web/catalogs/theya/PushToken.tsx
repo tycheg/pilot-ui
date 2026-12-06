@@ -3,9 +3,10 @@
 // company's push key, otherwise a token the device keeps.
 import { useContext, useEffect, useState } from "react";
 import { deviceToken, env, subscription } from "../../lib/device";
-import { TokenGate, type Any } from "./ui";
+import type { PushTokenProps } from "../../primitives/reasonr-ui";
+import { TokenGate } from "./ui";
 
-export default function PushToken({ value, onChange, error, rr }: Any) {
+export default function PushToken({ value, onChange, error, rr }: PushTokenProps) {
   const [problem, setProblem] = useState("");
   const gate = useContext(TokenGate);
   const held = !!gate && !gate.armed;

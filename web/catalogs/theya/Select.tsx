@@ -2,13 +2,13 @@
 import { Select as TSelect, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@theya/shadcn/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@theya/shadcn/ui/toggle-group";
 import { useOptions } from "./options";
-import type { Any } from "./ui";
+import type { SelectProps } from "../../primitives/reasonr-ui";
 
-export default function Select({ value, onChange, type, rr }: Any) {
+export default function Select<E extends string>({ value, onChange, type, rr }: SelectProps<E>) {
   const options = useOptions(type);
   if (options.length <= 3) {
     return (
-      <ToggleGroup {...rr.root} type="single" value={(value as string) ?? ""} onValueChange={(v: string) => v && onChange(v)} className="w-full">
+      <ToggleGroup {...rr.root} type="single" value={value ?? ""} onValueChange={(v: string) => v && onChange(v as E)} className="w-full">
         {options.map((o) => (
           <ToggleGroupItem key={o.value} value={o.value} className="flex-1">
             {o.label}
@@ -18,7 +18,7 @@ export default function Select({ value, onChange, type, rr }: Any) {
     );
   }
   return (
-    <TSelect value={(value as string) ?? undefined} onValueChange={onChange}>
+    <TSelect value={value ?? undefined} onValueChange={(v: string) => onChange(v as E)}>
       <SelectTrigger {...rr.root} widthSize="full">
         <SelectValue />
       </SelectTrigger>

@@ -4,17 +4,17 @@
 // changes.
 import { useEffect, useState } from "react";
 import { Car } from "iconoir-react";
-import { money, useRide, type ClassOption } from "./ride";
-import type { Any } from "./ui";
+import type { ClassOptionsProps, RideOption } from "../../primitives/reasonr-ui";
+import { money, useRide } from "./ride";
 
-export default function ClassOptions(p: Any) {
+export default function ClassOptions(p: ClassOptionsProps) {
   const ride = useRide();
-  const [list, setList] = useState<ClassOption[]>([]);
+  const [list, setList] = useState<RideOption[]>([]);
   const key = JSON.stringify(ride?.values ? [ride.values.pickupAddress, ride.values.dropoffAddress, ride.values.rideExtras, ride.values.pickupTime] : []);
   useEffect(() => {
     let stopped = false;
     p.options()
-      .then((rows: ClassOption[] | undefined) => {
+      .then((rows) => {
         if (stopped) return;
         setList(rows ?? []);
         ride?.setClasses(rows ?? []);

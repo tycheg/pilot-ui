@@ -2,11 +2,11 @@
 // not shown), its actions under them.
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@theya/shadcn/ui/description-list";
 import { Skeleton } from "@theya/shadcn/ui/skeleton";
-import type { Item } from "@tycheg/reasonr-runtime";
-import { get, QueryErrors, shown, type Any } from "./ui";
+import type { CardProps } from "../../primitives/reasonr-ui";
+import { get, QueryErrors, shown } from "./ui";
 
-export default function Card(p: Any) {
-  const fields = ((p.children ?? []) as Item[]).filter((f) => !f.field || shown(get(p.data, f.field)));
+export default function Card<V>(p: CardProps<V>) {
+  const fields = p.children.filter((f) => !f.field || shown(get(p.data, f.field)));
   return (
     <section {...p.rr.root} className="flex flex-col gap-4 px-4 py-4">
       {p.loading && !p.data ? (
@@ -23,8 +23,8 @@ export default function Card(p: Any) {
           ))}
         </DescriptionList>
       )}
-      {(p.actions as Item[] | undefined)?.length ? (
-        <div className="flex flex-col gap-2">{(p.actions as Item[]).map((a) => <div key={a.key}>{a.node}</div>)}</div>
+      {p.actions?.length ? (
+        <div className="flex flex-col gap-2">{p.actions.map((a) => <div key={a.key}>{a.node}</div>)}</div>
       ) : null}
     </section>
   );

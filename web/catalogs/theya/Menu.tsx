@@ -8,6 +8,8 @@ import { Button } from "@theya/shadcn/ui/button";
 import { ListItem } from "@theya/shadcn/ui/list-item";
 import { Bell, ChatBubbleQuestion, Clock, CreditCard, MapPin, Map as MapIcon, NavArrowRight, Phone, User, Xmark } from "iconoir-react";
 import { useScreen, type Item } from "@tycheg/reasonr-runtime";
+import { InApp } from "./ui";
+import type { MenuProps } from "../../primitives/reasonr-ui";
 
 /** The icons of the rider app's screens and groups. */
 const icons: Record<string, ReactNode> = {
@@ -26,7 +28,7 @@ function current(): string {
   return decodeURIComponent(location.pathname.replace(/^\/ui\/?/, "").split("/")[1] ?? "");
 }
 
-export default function Menu({ children }: { children?: Item[] }) {
+export default function Menu({ children }: MenuProps) {
   const env = useScreen();
   const [hub, setHub] = useState<Item | null>(null);
   const tabs = children ?? [];
@@ -47,19 +49,16 @@ export default function Menu({ children }: { children?: Item[] }) {
             </Button>
           </div>
           {(hub.items ?? []).filter((it) => it.screen).map((it) => (
-            <ListItem
-              key={it.key}
-              href={env.href(it.screen!, {})}
-              data-rr={"link:" + it.screen}
-              interactive
-              leading={icons[it.screen!]}
-              title={it.label ?? it.screen}
-              trailing={<NavArrowRight className="text-[var(--color-text-text-subtle)]" />}
-              onClick={(e) => {
-                e.preventDefault();
-                go(it.screen!);
-              }}
-            />
+            <InApp key={it.key} go={() => go(it.screen!)}>
+              <ListItem
+                href={env.href(it.screen!, {})}
+                data-rr={"link:" + it.screen}
+                interactive
+                leading={icons[it.screen!]}
+                title={it.label ?? it.screen}
+                trailing={<NavArrowRight className="text-[var(--color-text-text-subtle)]" />}
+              />
+            </InApp>
           ))}
         </div>
       )}

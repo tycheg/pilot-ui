@@ -4,7 +4,7 @@ import { ToggleGroup, ToggleGroupItem } from "@theya/shadcn/ui/toggle-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@theya/shadcn/ui/select";
 import { useState } from "react";
 import { locale, useLang, useT } from "@tycheg/reasonr-runtime";
-import type { Any } from "./ui";
+import type { WhenInputProps } from "../../primitives/reasonr-ui";
 
 const step = 15;
 
@@ -36,11 +36,11 @@ function slots(day: Date, now: Date): Date[] {
   return out;
 }
 
-export default function WhenInput({ value, onChange, rr }: Any) {
+export default function WhenInput({ value, onChange, rr }: WhenInputProps) {
   const t = useT();
   const { lang } = useLang();
   const [later, setLater] = useState(!!value);
-  const at = value ? new Date(String(value)) : null;
+  const at = value ? new Date(value) : null;
   const now = new Date();
   const days = Array.from({ length: 7 }, (_, i) => dayStart(i));
   if (at && !days.some((d) => sameDay(d, at))) days.push(new Date(at.getFullYear(), at.getMonth(), at.getDate()));

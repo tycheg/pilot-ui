@@ -11,9 +11,10 @@ import { Spinner } from "@theya/shadcn/ui/spinner";
 import { SuccessCheck } from "@theya/shadcn/ui/success-check";
 import { Phone } from "iconoir-react";
 import { useScreen, type Item } from "@tycheg/reasonr-runtime";
+import type { RideMapProps, RideOption, Trip } from "../../primitives/reasonr-ui";
 import { RideMapView, type Point } from "./mapview";
-import { money, RideContext, type ClassOption, type RideCtx } from "./ride";
-import { MainAction, type Any } from "./ui";
+import { money, RideContext, type RideCtx } from "./ride";
+import { MainAction } from "./ui";
 
 /** The app's screen of calls (Telephony): the ride sheet's call button opens it. */
 const callScreen = "Telephony.RiderCall";
@@ -48,7 +49,7 @@ function Headline({ title, sub }: { title: ReactNode; sub?: ReactNode }) {
 }
 
 /** The ride as it goes. */
-function TripSheet({ trip, actions }: { trip: Any; actions: Item[] }) {
+function TripSheet({ trip, actions }: { trip: Trip; actions: Item[] }) {
   const env = useScreen();
   const status = String(trip.status);
   const canCall = (status === "assigned" || status === "arrived" || status === "onBoard") && callScreen in (env.manifest.screens ?? {});
@@ -115,12 +116,12 @@ function TripSheet({ trip, actions }: { trip: Any; actions: Item[] }) {
   );
 }
 
-export default function RideMap(p: Any) {
-  const trip = (p.data ?? {}) as Any;
-  const riding = !!trip.rideId;
+export default function RideMap(p: RideMapProps) {
+  const trip = p.data;
+  const riding = !!trip?.rideId;
   const [points, setPointsState] = useState<{ pickup?: Point; dropoff?: Point }>({});
   const [centerPin, setCenterPinState] = useState<((pt: Point) => void) | undefined>(undefined);
-  const [classes, setClasses] = useState<ClassOption[]>([]);
+  const [classes, setClasses] = useState<RideOption[]>([]);
   const [values, setValues] = useState<Record<string, unknown>>({});
   const [sheet, setSheet] = useState(260);
   const sheetBox = useRef<HTMLDivElement>(null);
@@ -142,11 +143,11 @@ export default function RideMap(p: Any) {
     }),
     [classes, values],
   );
-  const pickup = riding ? point(trip.pickup) : points.pickup;
-  const dropoff = riding ? point(trip.dropoff) : points.dropoff;
+  const pickup = riding ? point(trip?.pickup) : points.pickup;
+  const dropoff = riding ? point(trip?.dropoff) : points.dropoff;
   // The car is on the map while it comes and drives, not after.
-  const moving = ["assigned", "arrived", "onBoard"].includes(String(trip.status));
-  const car = riding && moving && trip.carFound ? point({ lat: trip.carLat, lon: trip.carLon }) : undefined;
+  const moving = ["assigned", "arrived", "onBoard"].includes(String(trip?.status));
+  const car = riding && moving && trip?.carFound ? point({ lat: trip.carLat, lon: trip.carLon }) : undefined;
   return (
     <RideContext.Provider value={ctx}>
       <div {...p.rr.root} className="fixed inset-x-0 top-0 bottom-[calc(64px+env(safe-area-inset-bottom))] mx-auto max-w-[480px] overflow-hidden">
@@ -158,12 +159,12 @@ export default function RideMap(p: Any) {
           aria-label={riding ? "Your ride" : "Where to"}
         >
           <div className="bg-[var(--color-border-border-subtle)] mx-auto mb-3 h-1 w-10 rounded-full" aria-hidden="true" />
-          {riding ? (
-            <TripSheet trip={trip} actions={(p.actions ?? []) as Item[]} />
+          {riding && trip ? (
+            <TripSheet trip={trip} actions={p.actions ?? []} />
           ) : (
             <>
-              {trip.signedUp === false && <Welcome />}
-              {(p.children as Item[] | undefined)?.map((c) => <div key={c.key}>{c.node}</div>)}
+              {trip?.signedUp === false && <Welcome />}
+              {p.children?.map((c) => <div key={c.key}>{c.node}</div>)}
             </>
           )}
         </div>

@@ -2,9 +2,10 @@
 // main button.
 import { Button } from "@theya/shadcn/ui/button";
 import { Fieldset } from "./fieldset";
-import { Errors, type Any } from "./ui";
+import type { FormProps } from "../../primitives/reasonr-ui";
+import { Errors } from "./ui";
 
-export default function Form(p: Any) {
+export default function Form(p: FormProps) {
   return (
     <div {...p.rr.root} className="flex flex-col gap-4 px-4 py-4">
       <Fieldset>{p.children}</Fieldset>
