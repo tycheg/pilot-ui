@@ -1,0 +1,28 @@
+// Several values of an enumeration as chips that toggle.
+import { Chip } from "@theya/shadcn/ui/chip";
+import { useOptions } from "./options";
+import type { Any } from "./ui";
+
+export default function MultiSelect({ value, onChange, type, rr }: Any) {
+  const options = useOptions(type);
+  const chosen = new Set((value ?? []) as string[]);
+  return (
+    <div {...rr.root} className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <Chip
+          key={o.value}
+          toggleable
+          pressed={chosen.has(o.value)}
+          onPressedChange={(on) => {
+            const next = new Set(chosen);
+            if (on) next.add(o.value);
+            else next.delete(o.value);
+            onChange(options.map((x) => x.value).filter((v) => next.has(v)));
+          }}
+        >
+          {o.label}
+        </Chip>
+      ))}
+    </div>
+  );
+}

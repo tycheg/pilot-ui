@@ -1,0 +1,19 @@
+// RiderPayment (primitives/ride.rr of the model): how the rider pays — in
+// cash to the driver or by card. A business account's member books in the
+// business portal, so the rider app does not offer the account.
+import { ToggleGroup, ToggleGroupItem } from "@theya/shadcn/ui/toggle-group";
+import { Cash, CreditCard } from "iconoir-react";
+import type { Any } from "./ui";
+
+export default function RiderPayment({ value, onChange, rr }: Any) {
+  return (
+    <ToggleGroup {...rr.root} type="single" aria-label="Payment" value={(value as string) ?? ""} onValueChange={(v: string) => v && onChange(v)} className="w-full">
+      <ToggleGroupItem value="cash" className="flex-1 gap-2">
+        <Cash aria-hidden="true" /> Cash
+      </ToggleGroupItem>
+      <ToggleGroupItem value="card" className="flex-1 gap-2">
+        <CreditCard aria-hidden="true" /> Card
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}

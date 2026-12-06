@@ -188,6 +188,7 @@ export interface RideDetails {
   pickup: string;
   dropoff: string;
   classCode: string;
+  className: string;
   miles: string;
   minutes: number;
   quoted: string;
@@ -225,6 +226,34 @@ export interface RideEvent {
 export interface Booking_RoleGrants {
   permissions: Array<string>;
   scopes: Array<string>;
+}
+
+export interface RideOption {
+  code: string;
+  name: string;
+  fare: string | null;
+  surge: string;
+  minutes: number | null;
+}
+
+export interface Trip {
+  rideId: string | null;
+  status: RideStatus | null;
+  pickup: Booking_Place;
+  dropoff: Booking_Place;
+  className: string;
+  fare: string;
+  payBy: Booking_PayBy;
+  payment: RidePayment;
+  driver: string;
+  car: string;
+  plate: string;
+  carFound: boolean;
+  carLat: number;
+  carLon: number;
+  minutes: number | null;
+  pickupAt: string | null;
+  reason: string;
 }
 
 export interface Booking_Place {
@@ -281,6 +310,22 @@ export interface QuoteRow {
   minutes: number;
   pickupAddress: string;
   dropoffAddress: string;
+}
+
+export interface CarPoint {
+  found: boolean;
+  lat: number;
+  lon: number;
+}
+
+export interface CarsAway {
+  found: boolean;
+  minutes: number;
+}
+
+export interface Car {
+  plate: string;
+  name: string;
 }
 
 export interface ClassFare {
@@ -526,6 +571,17 @@ export interface UnitSpot {
   lon: number;
 }
 
+export interface UnitPoint {
+  found: boolean;
+  lat: number;
+  lon: number;
+}
+
+export interface UnitsAway {
+  found: boolean;
+  minutes: number;
+}
+
 export interface UnitJob {
   jobId: string | null;
 }
@@ -605,6 +661,12 @@ export interface ReviewRow {
   license: DocumentReview;
   idDocument: DocumentReview;
   appliedAt: string;
+}
+
+export interface DriverCar {
+  plate: string;
+  name: string;
+  phone: string;
 }
 
 export interface DriverDetails {
@@ -2750,6 +2812,8 @@ export interface FormProps {
   submit(): Promise<boolean>;
   busy: boolean;
   errors: string[];
+  values: Record<string, unknown>;
+  setValue(field: string, value: unknown): void;
   caption?: string;
   children: Item[];
   onDone(): void;
@@ -2760,6 +2824,8 @@ export interface EditProps {
   submit(): Promise<boolean>;
   busy: boolean;
   errors: string[];
+  values: Record<string, unknown>;
+  setValue(field: string, value: unknown): void;
   caption?: string;
   children: Item[];
   onDone(): void;
@@ -2770,6 +2836,8 @@ export interface ConfirmProps {
   submit(): Promise<boolean>;
   busy: boolean;
   errors: string[];
+  values: Record<string, unknown>;
+  setValue(field: string, value: unknown): void;
   caption?: string;
   children: Item[];
   onDone(): void;
@@ -2780,6 +2848,8 @@ export interface ButtonProps {
   submit(): Promise<boolean>;
   busy: boolean;
   errors: string[];
+  values: Record<string, unknown>;
+  setValue(field: string, value: unknown): void;
   caption?: string;
   onDone(): void;
   rr: RR;
@@ -3005,6 +3075,53 @@ export interface PushTokenProps {
   value: string;
   onChange(value: string): void;
   error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface RideMapProps<V> {
+  data: V;
+  loading: boolean;
+  caption?: string;
+  live: boolean;
+  actions: Item[];
+  rr: RR;
+}
+
+export interface RideRequestProps<P> {
+  submit(): Promise<boolean>;
+  busy: boolean;
+  errors: string[];
+  values: Record<string, unknown>;
+  setValue(field: string, value: unknown): void;
+  caption?: string;
+  places: (text: string) => Promise<Array<P>>;
+  placeAt: (lat: number, lon: number) => Promise<Array<P>>;
+  children: Item[];
+  onDone(): void;
+  rr: RR;
+}
+
+export interface ClassOptionsProps<R, K> {
+  value: K;
+  onChange(value: K): void;
+  error?: string;
+  caption?: string;
+  options: () => Promise<Array<R>>;
+  keyOf: (row: R) => K;
+  rr: RR;
+}
+
+export interface RiderPaymentProps<E> {
+  value: E;
+  onChange(value: E): void;
+  error?: string;
+  caption?: string;
+  rr: RR;
+}
+
+export interface MoneyProps {
+  value: string;
   caption?: string;
   rr: RR;
 }

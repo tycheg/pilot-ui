@@ -1,0 +1,21 @@
+// CardForm on Theya (primitives/card.rr of the model): a Stripe payment
+// method for a card. In test mode the rider picks one of Stripe's test
+// cards; Stripe's card field (Elements) comes with the live setup.
+import { OptionCard, OptionCardGroup } from "@theya/shadcn/ui/option-card";
+import { CreditCard } from "iconoir-react";
+import { testCards } from "../../lib/cards";
+import type { Any } from "./ui";
+
+export default function CardForm({ value, onChange, error, rr }: Any) {
+  return (
+    <div {...rr.root} className="flex flex-col gap-2">
+      <span className="text-body-s text-[var(--color-text-text-subtle)]">Stripe test cards</span>
+      <OptionCardGroup {...rr.input("value")} value={(value as string) ?? ""} onValueChange={(v: string) => onChange(v)}>
+        {testCards.map((c) => (
+          <OptionCard key={c.method} value={c.method} icon={<CreditCard />} title={c.label} description={c.note} />
+        ))}
+      </OptionCardGroup>
+      {error && <span className="text-body-s text-[var(--color-text-text-danger)]">{String(error)}</span>}
+    </div>
+  );
+}

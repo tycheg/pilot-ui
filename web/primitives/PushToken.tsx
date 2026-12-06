@@ -6,38 +6,16 @@
 import { Space, Typography } from "antd";
 import { useEffect, useState } from "react";
 import type { PushTokenProps } from "./reasonr-ui";
+import { deviceToken, env, subscription } from "../lib/device";
 
-type Env = Record<string, string | undefined>;
-const env: Env = (import.meta as unknown as { env?: Env }).env ?? {};
-
-/** Where the device keeps its token. */
-export const storageKey = "fareline.device";
-
-/** A token of the device: kept across visits, made once. */
-export function deviceToken(storage: Pick<Storage, "getItem" | "setItem"> = window.localStorage): string {
-  const kept = storage.getItem(storageKey);
-  if (kept) return kept;
-  const bytes = new Uint8Array(12);
-  // getRandomValues works on plain HTTP too, unlike randomUUID.
-  crypto.getRandomValues(bytes);
-  const token = "web-" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  storage.setItem(storageKey, token);
-  return token;
-}
-
-/** The browser's push subscription, when the company has a push key and the app a service worker. */
-async function subscription(key: string): Promise<string | null> {
-  if (!key || !("serviceWorker" in navigator) || !("PushManager" in window)) return null;
-  const reg = await navigator.serviceWorker.getRegistration();
-  if (!reg) return null;
-  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-  return JSON.stringify(sub);
-}
+export { deviceToken, storageKey } from "../lib/device";
 
 export default function PushToken({ value, onChange, error, rr }: PushTokenProps) {
   const [problem, setProblem] = useState("");
   useEffect(() => {
-    if (value) return;
+    // Only an untouched field asks the device: an empty one set on purpose
+    // stays empty (the engine says the token is required).
+    if (value !== undefined && value !== null) return;
     let stopped = false;
     subscription(env.VITE_PUSH_KEY ?? "")
       .catch((err: unknown) => {

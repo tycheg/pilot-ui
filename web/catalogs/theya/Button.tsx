@@ -1,0 +1,14 @@
+import { Button as TButton } from "@theya/shadcn/ui/button";
+import { Errors, type Any } from "./ui";
+
+/** A command in one tap: its errors show under the button. */
+export default function Button(p: Any) {
+  return (
+    <span {...p.rr.root} className="flex flex-col gap-1">
+      <TButton appearance="tonal" tone="neutral" fullWidth loading={p.busy} {...p.rr.submit} onClick={() => void p.submit()}>
+        {p.caption}
+      </TButton>
+      <Errors errors={p.errors} names={p.errorNames} />
+    </span>
+  );
+}

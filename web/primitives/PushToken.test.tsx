@@ -27,11 +27,18 @@ describe("Fareline PushToken", () => {
     expect(s.m.get(storageKey)).toBe(first);
   });
 
-  it("fills the form with the device's token without a push key", async () => {
+  it("fills an untouched form with the device's token without a push key", async () => {
     window.localStorage.removeItem(storageKey);
     const onChange = vi.fn();
-    render(<PushToken value="" onChange={onChange} rr={rr} />);
+    render(<PushToken value={undefined as never} onChange={onChange} rr={rr} />);
     await waitFor(() => expect(onChange).toHaveBeenCalledWith(expect.stringMatching(/^web-/)));
+  });
+
+  it("keeps a token emptied on purpose empty", async () => {
+    const onChange = vi.fn();
+    render(<PushToken value="" onChange={onChange} rr={rr} />);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it("shows the token it has", () => {
