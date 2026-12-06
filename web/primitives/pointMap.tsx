@@ -47,8 +47,11 @@ export default function PointMap({ value, onChange, rr }: PointInputProps<unknow
     if (!box.current) return;
     const m = new maplibregl.Map({
       container: box.current,
-      style: { version: 8, sources: { tiles: { type: "raster", tiles: [tiles.tiles], tileSize: 256, attribution: tiles.attribution } },
-        layers: [{ id: "tiles", type: "raster", source: "tiles" }] },
+      // The manifest's MapLibre style (the Fareline one) when it names one, else its raster tiles.
+      style: tiles.style
+        ? (matchMedia("(prefers-color-scheme: dark)").matches && tiles.styleDark) || tiles.style
+        : { version: 8, sources: { tiles: { type: "raster", tiles: [tiles.tiles ?? osm.tiles!], tileSize: 256, attribution: tiles.attribution } },
+          layers: [{ id: "tiles", type: "raster", source: "tiles" }] },
       center: at ? [at.lon, at.lat] : [0, 20],
       zoom: at ? 11 : 1,
     });
@@ -61,7 +64,7 @@ export default function PointMap({ value, onChange, rr }: PointInputProps<unknow
       marker.current = null;
       setReady(false);
     };
-  }, [tiles.tiles, tiles.attribution]);
+  }, [tiles.tiles, tiles.attribution, tiles.style, tiles.styleDark]);
   useEffect(() => {
     const m = map.current;
     if (!m || !ready) return;

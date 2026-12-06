@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "reasonr-ui dev --model \"${PILOT_MODEL:-../.deps/pilot-model}/src\"",
     "test": "reasonr-ui test",
-    "build": "reasonr-ui build",
+    "build": "reasonr-ui build && node scripts/map-styles.ts dist/map",
     "types": "reasonr-ui types --model \"${PILOT_MODEL:-../.deps/pilot-model}/src\"",
     "typecheck": "reasonr-ui typecheck",
     "theme": "theya-theme ./theme/fareline.json --out ./catalogs/theya/fareline.css --json ./theme/fareline.vars.json"
