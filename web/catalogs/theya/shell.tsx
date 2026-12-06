@@ -6,8 +6,8 @@ import { useEffect, type ReactNode } from "react";
 import type { ShellProps } from "@tycheg/reasonr-runtime";
 import "./theya.css";
 
-/** The system's dark mode, followed live. */
-function useSystemTheme() {
+/** The Fareline theme on the page, light or dark as the system is, followed live. */
+export function useSystemTheme() {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-brand", "fareline");

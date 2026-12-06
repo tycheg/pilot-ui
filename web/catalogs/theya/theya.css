@@ -55,3 +55,8 @@ main > section > h1 {
   line-height: 20px;
   cursor: pointer;
 }
+
+/* The page under the app, in the theme's surface. */
+html[data-brand="fareline"] body {
+  background: var(--color-bg-surface-bg-surface);
+}

@@ -18,6 +18,24 @@ import { MainAction, type Any } from "./ui";
 /** The app's screen of calls (Telephony): the ride sheet's call button opens it. */
 const callScreen = "Telephony.RiderCall";
 
+/** The rider's profile (Riders): a new rider adds their name there (S02). */
+const profileScreen = "Riders.RiderAccount";
+
+/** A new rider is welcomed and asked for their name before the first ride. */
+function Welcome() {
+  const env = useScreen();
+  if (!(profileScreen in (env.manifest.screens ?? {}))) return null;
+  return (
+    <div className="mb-3 flex flex-col gap-2 rounded-[var(--size-border-radius-border-radius-3xl)] bg-[var(--color-bg-neutral-bg-neutral-subtle)] p-4" data-rr="trip:welcome">
+      <p className="text-heading-xs">Welcome to Fareline</p>
+      <p className="text-body-s text-[var(--color-text-text-subtle)]">Add your name so your driver knows whom to pick up.</p>
+      <Button onClick={() => env.navigate(profileScreen, {})}>
+        Add your name
+      </Button>
+    </div>
+  );
+}
+
 const point = (p?: { lat: number; lon: number } | null): Point | undefined => (p && (p.lat || p.lon) ? { lat: p.lat, lon: p.lon } : undefined);
 
 function Headline({ title, sub }: { title: ReactNode; sub?: ReactNode }) {
@@ -143,7 +161,10 @@ export default function RideMap(p: Any) {
           {riding ? (
             <TripSheet trip={trip} actions={(p.actions ?? []) as Item[]} />
           ) : (
-            (p.children as Item[] | undefined)?.map((c) => <div key={c.key}>{c.node}</div>)
+            <>
+              {trip.signedUp === false && <Welcome />}
+              {(p.children as Item[] | undefined)?.map((c) => <div key={c.key}>{c.node}</div>)}
+            </>
           )}
         </div>
       </div>

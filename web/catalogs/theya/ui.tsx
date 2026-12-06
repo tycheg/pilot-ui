@@ -58,3 +58,9 @@ export function get(v: unknown, path?: string): unknown {
 
 /** The actions inside are the sheet's main one (the ride's summary: Done): a filled button. */
 export const MainAction = createContext(false);
+
+/**
+ * TokenGate holds a device token input back until the rider asks for alerts:
+ * the browser asks its permission then, not when the offer shows.
+ */
+export const TokenGate = createContext<{ armed: boolean } | null>(null);

@@ -1,13 +1,16 @@
 // PushToken on Theya (primitives/push.rr of the model): the token the
 // device's notifications go to — the browser's push subscription with the
 // company's push key, otherwise a token the device keeps.
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { deviceToken, env, subscription } from "../../lib/device";
-import type { Any } from "./ui";
+import { TokenGate, type Any } from "./ui";
 
 export default function PushToken({ value, onChange, error, rr }: Any) {
   const [problem, setProblem] = useState("");
+  const gate = useContext(TokenGate);
+  const held = !!gate && !gate.armed;
   useEffect(() => {
+    if (held) return;
     // Only an untouched field asks the device: an empty one set on purpose
     // stays empty (the engine says the token is required).
     if (value !== undefined && value !== null) return;
@@ -23,7 +26,7 @@ export default function PushToken({ value, onChange, error, rr }: Any) {
     return () => {
       stopped = true;
     };
-  }, [value, onChange]);
+  }, [value, onChange, held]);
   return (
     <div {...rr.root} className="flex flex-col gap-1">
       <span {...rr.input("value")} className="text-body-s text-[var(--color-text-text-subtle)]">

@@ -254,6 +254,8 @@ export interface Trip {
   minutes: number | null;
   pickupAt: string | null;
   reason: string;
+  alerts: boolean;
+  signedUp: boolean;
 }
 
 export interface Booking_Place {
@@ -310,6 +312,10 @@ export interface QuoteRow {
   minutes: number;
   pickupAddress: string;
   dropoffAddress: string;
+}
+
+export interface AlertsState {
+  on: boolean;
 }
 
 export interface CarPoint {
@@ -1182,6 +1188,10 @@ export interface RiderDevice {
 
 export interface BaseRef {
   baseId: string | null;
+}
+
+export interface Alerts {
+  on: boolean;
 }
 
 export interface StaffOption {
@@ -3123,6 +3133,18 @@ export interface RiderPaymentProps<E> {
 export interface MoneyProps {
   value: string;
   caption?: string;
+  rr: RR;
+}
+
+export interface AlertsPromptProps {
+  submit(): Promise<boolean>;
+  busy: boolean;
+  errors: string[];
+  values: Record<string, unknown>;
+  setValue(field: string, value: unknown): void;
+  caption?: string;
+  children: Item[];
+  onDone(): void;
   rr: RR;
 }
 

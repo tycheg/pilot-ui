@@ -4,6 +4,7 @@
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RR } from "@tycheg/reasonr-runtime";
+import AlertsPrompt, { declinedKey } from "./AlertsPrompt";
 import ClassOptions from "./ClassOptions";
 import Money from "./Money";
 import RideRequest from "./RideRequest";
@@ -77,5 +78,21 @@ describe("the ride parts", () => {
     );
     expect(getByRole("button", { name: "Where to?" })).toBeTruthy();
     expect(container.querySelector("[data-rr-step]")?.getAttribute("data-rr-step")).toBe("start");
+  });
+
+  it("Turn on sends the device's token once", async () => {
+    localStorage.removeItem(declinedKey);
+    const submit = vi.fn(() => Promise.resolve(true));
+    const { getByText } = render(<AlertsPrompt values={{ token: "web-0123" }} setValue={vi.fn()} submit={submit} busy={false} errors={[]} children={[]} onDone={vi.fn()} rr={rr} />);
+    fireEvent.click(getByText("Turn on"));
+    await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
+  });
+
+  it("Not now says where to turn alerts on and does not ask again on the device", () => {
+    localStorage.removeItem(declinedKey);
+    const { getByText } = render(<AlertsPrompt values={{}} setValue={vi.fn()} submit={vi.fn()} busy={false} errors={[]} children={[]} onDone={vi.fn()} rr={rr} />);
+    fireEvent.click(getByText("Not now"));
+    expect(getByText(/Account → Notifications/)).toBeTruthy();
+    expect(localStorage.getItem(declinedKey)).toBe("1");
   });
 });
