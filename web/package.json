@@ -8,18 +8,28 @@
     "test": "reasonr-ui test",
     "build": "reasonr-ui build",
     "types": "reasonr-ui types --model \"${PILOT_MODEL:-../.deps/pilot-model}/src\"",
-    "typecheck": "reasonr-ui typecheck"
+    "typecheck": "reasonr-ui typecheck",
+    "theme": "theya-theme ./theme/fareline.json --out ./catalogs/theya/fareline.css --json ./theme/fareline.vars.json"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@theya/shadcn": "file:vendor/theya/theya-shadcn-0.7.2.tgz",
+    "@theya/tokens": "file:vendor/theya/theya-tokens-0.7.1.tgz",
     "@tycheg/reasonr-runtime": "^0.7.1",
     "@tycheg/reasonr-std-ui": "^0.7.1",
     "antd": "^6.7.2",
     "jssip": "^3.14.0",
     "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@tycheg/reasonr-vite": "^0.7.1"
+  },
+  "reasonr": {
+    "apps": {
+      "Rider": "catalogs/theya"
+    }
   }
 }

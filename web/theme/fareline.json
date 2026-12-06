@@ -1,0 +1,26 @@
+{
+  "description": "Fareline: the rider app's monochrome theme after Uber — near-black on white, cold grays with almost no hue, color only for statuses. Dark is near-black with a white primary. Inter Tight everywhere (Latin, Cyrillic, German), fields and buttons 8px; field borders a touch darker in light (the cold grays gave 2.96:1). Black has no hue, so the status gap is accepted.",
+  "primary": "#111111",
+  "onPrimary": "#ffffff",
+  "neutral": {
+    "hue": 250,
+    "chroma": 0.08
+  },
+  "font": "Inter Tight",
+  "radius": {
+    "button": "xl",
+    "field": "xl"
+  },
+  "dark": {
+    "primary": "#ffffff",
+    "onPrimary": "#111111"
+  },
+  "accept": [
+    "primary hue vs warning"
+  ],
+  "light": {
+    "tokens": {
+      "border-border": "#858a93"
+    }
+  }
+}
