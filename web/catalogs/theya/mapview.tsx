@@ -51,6 +51,7 @@ export function RideMapView({ pickup, dropoff, car, centerPin, bottom }: MapStat
   const map = useRef<maplibregl.Map | null>(null);
   const pins = useRef<Record<string, maplibregl.Marker>>({});
   const moved = useRef(centerPin);
+  const pinning = useRef(false);
   moved.current = centerPin;
 
   useEffect(() => {
@@ -128,10 +129,19 @@ export function RideMapView({ pickup, dropoff, car, centerPin, bottom }: MapStat
     const room = (box.current?.clientHeight ?? 600) - bottom;
     const margin = room > 240 ? 48 : 16;
     const pad = { top: margin + 24, left: margin, right: margin, bottom: bottom + margin / 2 };
+    // The pin mode centers the pickup once, as it starts: then the rider
+    // moves the map, and the address the pin finds must not move it back.
     if (centerPin) {
-      if (pickup) m.jumpTo({ center: [pickup.lon, pickup.lat], zoom: 16, padding: { top: 0, left: 0, right: 0, bottom } });
+      const clear = { top: 0, left: 0, right: 0, bottom };
+      if (!pinning.current && pickup) m.jumpTo({ center: [pickup.lon, pickup.lat], zoom: 16, padding: clear });
+      else m.setPadding(clear);
+      pinning.current = true;
       return;
     }
+    pinning.current = false;
+    // A fit adds the map's own padding, which the pin mode and a single
+    // point leave behind: without clearing it, every fit zooms out further.
+    m.setPadding({ top: 0, left: 0, right: 0, bottom: 0 });
     const points = [pickup, dropoff, car].filter((p): p is Point => !!p);
     if (points.length === 1) {
       const opts = { center: [points[0].lon, points[0].lat] as [number, number], zoom: 15, padding: pad };

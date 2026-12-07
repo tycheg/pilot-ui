@@ -41,6 +41,13 @@ describe("RideRequest", () => {
     await waitFor(() => expect(p.submit).toHaveBeenCalledTimes(1));
   });
 
+  it("Change goes back to the addresses", () => {
+    const { container, getByRole } = render(<RideRequest {...props({ pickupAddress: "Capitol", dropoffAddress: "Airport" })} />);
+    expect(stepOf(container)).toBe("ride");
+    fireEvent.click(getByRole("button", { name: "Change" }));
+    expect(stepOf(container)).toBe("search");
+  });
+
   it("every input stays mounted, the folded ones too", () => {
     const { container } = render(<RideRequest {...props()} />);
     for (const i of inputs) expect(container.querySelector(`[aria-label="${i.field}"]`)).toBeTruthy();

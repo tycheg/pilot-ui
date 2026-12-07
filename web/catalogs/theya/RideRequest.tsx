@@ -158,7 +158,12 @@ export default function RideRequest(p: RideRequestProps) {
           interactive
           title={<span className="truncate">{pickup}</span>}
           description={<span className="truncate">to {dropoff}</span>}
-          trailing={<span className="text-body-s text-[var(--color-text-text-link)]">Change</span>}
+          trailing={
+            // The row's own button covers its text, not the trailing part.
+            <Button appearance="ghost" size="sm" onClick={() => setChosen("search")}>
+              Change
+            </Button>
+          }
           onClick={() => setChosen("search")}
         />
         <button type="button" className="text-body-s text-[var(--color-text-text-link)] self-start" onClick={() => setChosen("pin")}>
