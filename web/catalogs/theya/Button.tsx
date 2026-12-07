@@ -1,6 +1,6 @@
 import { Button as TButton } from "@theya/shadcn/ui/button";
 import { useContext } from "react";
-import type { ButtonProps } from "../../primitives/reasonr-ui";
+import type { ButtonProps } from "../../types";
 import { Errors, MainAction } from "./ui";
 
 /** A command in one tap: its errors show under the button. */

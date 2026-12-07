@@ -1,10 +1,11 @@
-// RideRequest (primitives/ride.rr of the model): a ride's request in steps
-// in the sheet over the map — "Where to?", the two addresses with their
-// suggestions, then the ride: the pickup on the map (Change moves the map
-// under a pin), the classes with their fares and how soon a car comes, how
-// it is paid, the options folded away, and one button: Request <class>.
-// Every input stays mounted (folded ones hidden), so a form filled from
-// outside — a test, a pick of a saved place — shows its step.
+// RideRequest (Booking's own, contexts/Booking/primitives/ride.rr of the
+// model): a ride's request in steps in the sheet over the map — "Where to?",
+// the two addresses with their suggestions, then the ride: the pickup on the
+// map (Change moves the map under a pin), the classes with their fares and
+// how soon a car comes, how it is paid, the options folded away, and one
+// button: Request <class>. Every input stays mounted (folded ones hidden),
+// so a form filled from outside — a test, a pick of a saved place — shows
+// its step.
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@theya/shadcn/ui/button";
 import { ListItem } from "@theya/shadcn/ui/list-item";
@@ -12,8 +13,8 @@ import { NavArrowDown, NavArrowLeft, NavArrowUp, Search } from "iconoir-react";
 import { ScreenContext } from "@tycheg/reasonr-runtime";
 import { useRide } from "./ride";
 import type { Point } from "./mapview";
-import type { RideRequestProps } from "../../primitives/reasonr-ui";
-import { Errors } from "./ui";
+import type { RideRequestProps } from "../../../types/Booking";
+import { Errors } from "../ui";
 
 type Step = "start" | "search" | "ride" | "pin";
 

@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testRR } from "@tycheg/reasonr-vite/testing";
-import { testCards } from "../../lib/cards";
+import { testCards } from "../../../lib/cards";
 import CardForm from "./CardForm";
 
 afterEach(cleanup);

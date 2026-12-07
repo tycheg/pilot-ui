@@ -7,7 +7,7 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { useEffect, useRef } from "react";
-import { farelineStyle } from "../../lib/mapstyle";
+import { farelineStyle } from "../../../lib/mapstyle";
 
 maplibregl.setWorkerUrl(workerUrl);
 

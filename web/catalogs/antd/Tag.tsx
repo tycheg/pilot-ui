@@ -4,7 +4,7 @@
 // not change.
 import { Tag as ATag } from "antd";
 import { useLabel } from "@tycheg/reasonr-runtime";
-import type { TagProps } from "./reasonr-ui";
+import type { TagProps } from "../../types";
 
 const colors: Record<string, string> = {
   active: "green", dismissed: "default",

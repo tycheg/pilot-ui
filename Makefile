@@ -17,7 +17,7 @@ all: check
 # The interfaces from the model match the committed ones, typecheck of the
 # implementations, their tests, the build into web/dist.
 check:
-	cd web && npm ci --no-audit --no-fund && npm run types && git diff --exit-code -- primitives/reasonr-ui.ts && npm run typecheck && npm test && npm run build
+	cd web && npm ci --no-audit --no-fund && npm run types && git add -N types && git diff --exit-code -- types && npm run typecheck && npm test && npm run build
 
 deps:
 	if [ "$(PILOT_MODEL)" = "$(CURDIR)/.deps/pilot-model" ]; then \

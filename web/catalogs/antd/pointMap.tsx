@@ -7,7 +7,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { Space } from "antd";
 import { useEffect, useRef, useState } from "react";
 import { useScreen, type MapTiles } from "@tycheg/reasonr-runtime";
-import type { PointInputProps } from "./reasonr-ui";
+import type { PointInputProps } from "../../types";
 
 maplibregl.setWorkerUrl(workerUrl);
 

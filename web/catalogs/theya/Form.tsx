@@ -2,7 +2,7 @@
 // main button.
 import { Button } from "@theya/shadcn/ui/button";
 import { Fieldset } from "./fieldset";
-import type { FormProps } from "../../primitives/reasonr-ui";
+import type { FormProps } from "../../types";
 import { Errors } from "./ui";
 
 export default function Form(p: FormProps) {

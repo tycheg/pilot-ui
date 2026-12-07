@@ -2,7 +2,7 @@
 // point chosen on the map, such as a city's center or a base's place. The
 // map loads only on a form that shows one.
 import { lazy, Suspense } from "react";
-import type { PointInputProps } from "./reasonr-ui";
+import type { PointInputProps } from "../../types";
 
 const PointMap = lazy(() => import("./pointMap"));
 

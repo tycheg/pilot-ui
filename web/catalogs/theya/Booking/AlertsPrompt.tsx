@@ -1,13 +1,13 @@
-// AlertsPrompt (primitives/ride.rr of the model): the ride sheet's offer to
-// hear of the driver on this device, at the moment it matters — once a ride
-// is booked. Turn on sends the device's token (the token input stays
-// mounted, hidden, and fills itself); Not now says where to turn alerts on
-// later and does not ask again on this device.
+// AlertsPrompt (Booking's own, contexts/Booking/primitives/ride.rr of the
+// model): the ride sheet's offer to hear of the driver on this device, at
+// the moment it matters — once a ride is booked. Turn on sends the device's
+// token (the token input stays mounted, hidden, and fills itself); Not now
+// says where to turn alerts on later and does not ask again on this device.
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@theya/shadcn/ui/button";
 import { Bell } from "iconoir-react";
-import type { AlertsPromptProps } from "../../primitives/reasonr-ui";
-import { Errors, TokenGate } from "./ui";
+import type { AlertsPromptProps } from "../../../types/Booking";
+import { Errors, TokenGate } from "../ui";
 
 /** Where the device remembers the rider said Not now. */
 export const declinedKey = "fareline.alerts.declined";

@@ -1,7 +1,7 @@
 // The time left to a moment, ticking, in digits of one width.
 import { useEffect, useState } from "react";
 import { useT } from "@tycheg/reasonr-runtime";
-import type { CountdownProps } from "../../primitives/reasonr-ui";
+import type { CountdownProps } from "../../types";
 
 export function left(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000));

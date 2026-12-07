@@ -1,5 +1,5 @@
 import { TextField } from "@theya/shadcn/ui/text-field";
-import type { NumberInputProps } from "../../primitives/reasonr-ui";
+import type { NumberInputProps } from "../../types";
 
 /** A number: a decimal or a bigint goes as a string, the rest as a number. */
 export default function NumberInput({ value, onChange, error, type, rr }: NumberInputProps) {

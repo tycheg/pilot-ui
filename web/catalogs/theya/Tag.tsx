@@ -1,6 +1,6 @@
 import { Badge } from "@theya/shadcn/ui/badge";
 import { useLabel } from "@tycheg/reasonr-runtime";
-import type { TagProps } from "../../primitives/reasonr-ui";
+import type { TagProps } from "../../types";
 
 export default function Tag<E extends string>({ value, type, rr }: TagProps<E>) {
   const label = useLabel();

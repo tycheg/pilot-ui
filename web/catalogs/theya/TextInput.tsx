@@ -1,6 +1,6 @@
 import { TextField } from "@theya/shadcn/ui/text-field";
 import { optional } from "./options";
-import type { TextInputProps } from "../../primitives/reasonr-ui";
+import type { TextInputProps } from "../../types";
 
 export default function TextInput({ value, onChange, error, type, rr }: TextInputProps) {
   return (

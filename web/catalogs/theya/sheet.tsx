@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@theya/shadcn/ui/button";
 import { Drawer, DrawerBody, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "@theya/shadcn/ui/drawer";
 import { Fieldset } from "./fieldset";
-import type { EditProps } from "../../primitives/reasonr-ui";
+import type { EditProps } from "../../types";
 import { Errors } from "./ui";
 
 /** Edit and Confirm take the same props: a command with its inputs. */

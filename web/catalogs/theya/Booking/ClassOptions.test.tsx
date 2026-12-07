@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testRR } from "@tycheg/reasonr-vite/testing";
-import type { RideOption } from "../../primitives/reasonr-ui";
+import type { RideOption } from "../../../types/Booking";
 import ClassOptions from "./ClassOptions";
 import { RideContext, type RideCtx } from "./ride";
 

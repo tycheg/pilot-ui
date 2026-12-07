@@ -1,4 +1,4 @@
-import type { WithProps } from "../../primitives/reasonr-ui";
+import type { WithProps } from "../../types";
 
 /** With gives its query's data to the nodes inside and shows only them. */
 export default function With<V>({ children }: WithProps<V>) {

@@ -5,7 +5,7 @@
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderOnScreen, testCommand, testScreen } from "@tycheg/reasonr-vite/testing";
-import type { Booking_Place } from "../../primitives/reasonr-ui";
+import type { Place } from "../../../types/Booking";
 import RideRequest from "./RideRequest";
 import { RideContext, type RideCtx } from "./ride";
 
@@ -13,7 +13,7 @@ afterEach(cleanup);
 
 const input = (field: string, label?: string) => ({ key: field, field, label, node: <input aria-label={field} /> });
 const inputs = [input("pickupAddress"), input("dropoffAddress"), input("vehicleClass"), input("paidBy"), input("pickupTime", "When"), input("note", "Note for the driver")];
-const austin: Booking_Place[] = [{ label: "Texas Capitol", lat: 30.2747, lon: -97.7404 }];
+const austin: Place[] = [{ label: "Texas Capitol", lat: 30.2747, lon: -97.7404 }];
 
 const props = (values: Record<string, unknown> = {}) => ({
   ...testCommand(values),

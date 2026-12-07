@@ -1,11 +1,12 @@
-// ClassOptions (primitives/ride.rr of the model): the classes to choose as
-// compact rows — the class and how soon a car comes on the left, the fare
-// on the right; the chosen one is outlined. They reload when the trip
-// changes.
+// ClassOptions (Booking's own, contexts/Booking/primitives/ride.rr of the
+// model): the classes to choose as compact rows — the class and how soon a
+// car comes on the left, the fare on the right; the chosen one is outlined.
+// They reload when the trip changes.
 import { useEffect, useState } from "react";
 import { Car } from "iconoir-react";
-import type { ClassOptionsProps, RideOption } from "../../primitives/reasonr-ui";
-import { money, useRide } from "./ride";
+import type { ClassOptionsProps, RideOption } from "../../../types/Booking";
+import { useRide } from "./ride";
+import { money } from "../ui";
 
 export default function ClassOptions(p: ClassOptionsProps) {
   const ride = useRide();

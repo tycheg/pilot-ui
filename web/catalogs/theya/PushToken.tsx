@@ -3,7 +3,7 @@
 // company's push key, otherwise a token the device keeps.
 import { useContext, useEffect, useState } from "react";
 import { deviceToken, env, subscription } from "../../lib/device";
-import type { PushTokenProps } from "../../primitives/reasonr-ui";
+import type { PushTokenProps } from "../../types";
 import { TokenGate } from "./ui";
 
 export default function PushToken({ value, onChange, error, rr }: PushTokenProps) {

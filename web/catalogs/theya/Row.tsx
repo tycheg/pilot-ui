@@ -1,5 +1,5 @@
 import { nodes } from "./ui";
-import type { RowProps } from "../../primitives/reasonr-ui";
+import type { RowProps } from "../../types";
 
 /** Elements in a row, wrapping. */
 export default function Row({ children }: RowProps) {

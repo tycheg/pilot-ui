@@ -1,5 +1,5 @@
 import { nodes } from "./ui";
-import type { StackProps } from "../../primitives/reasonr-ui";
+import type { StackProps } from "../../types";
 
 /** Elements in a column, 16 apart. */
 export default function Stack({ children }: StackProps) {

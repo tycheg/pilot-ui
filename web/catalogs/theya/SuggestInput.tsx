@@ -1,6 +1,6 @@
 // Free text with suggestions: the picked suggestion's key fills the field.
 import { SuggestField, useSearch } from "./suggest";
-import type { SuggestInputProps } from "../../primitives/reasonr-ui";
+import type { SuggestInputProps } from "../../types";
 
 /** The typed text is the value: the key of a suggestion is text too. */
 export default function SuggestInput<R>(p: SuggestInputProps<R, string>) {

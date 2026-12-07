@@ -1,7 +1,7 @@
 // Several values of an enumeration as chips that toggle.
 import { Chip } from "@theya/shadcn/ui/chip";
 import { useOptions } from "./options";
-import type { MultiSelectProps } from "../../primitives/reasonr-ui";
+import type { MultiSelectProps } from "../../types";
 
 export default function MultiSelect<E extends string>({ value, onChange, type, rr }: MultiSelectProps<E>) {
   const options = useOptions(type);

@@ -1,5 +1,5 @@
 import { TextField } from "@theya/shadcn/ui/text-field";
-import type { DateTimeInputProps } from "../../primitives/reasonr-ui";
+import type { DateTimeInputProps } from "../../types";
 
 /** A moment in the device's time zone; the value is UTC to the second. */
 export default function DateTimeInput({ value, onChange, rr }: DateTimeInputProps) {

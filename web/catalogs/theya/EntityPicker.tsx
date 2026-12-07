@@ -2,7 +2,7 @@
 // matching ones as the user types; the chosen one shows by its label.
 import { useEffect, useRef, useState } from "react";
 import { SuggestField, useSearch } from "./suggest";
-import type { EntityPickerProps } from "../../primitives/reasonr-ui";
+import type { EntityPickerProps } from "../../types";
 
 export default function EntityPicker<R, K>(p: EntityPickerProps<R, K>) {
   const labels = useRef<Record<string, string>>({});

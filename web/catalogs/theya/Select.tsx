@@ -2,7 +2,7 @@
 import { Select as TSelect, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@theya/shadcn/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@theya/shadcn/ui/toggle-group";
 import { useOptions } from "./options";
-import type { SelectProps } from "../../primitives/reasonr-ui";
+import type { SelectProps } from "../../types";
 
 export default function Select<E extends string>({ value, onChange, type, rr }: SelectProps<E>) {
   const options = useOptions(type);

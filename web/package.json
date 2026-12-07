@@ -1,7 +1,7 @@
 {
   "name": "fareline-ui",
   "private": true,
-  "description": "The Fareline web runtime build: the standard catalog and the platform's own primitive implementations (primitives/); the tools are the base engine's reasonr-ui",
+  "description": "The Fareline web runtime build: catalogs of primitive implementations, a design system each — antd (the standard catalog's, the apps without their own) and theya (Rider) — with a bounded context's own primitives in its folder; the tools are the base engine's reasonr-ui",
   "type": "module",
   "scripts": {
     "dev": "reasonr-ui dev --model \"${PILOT_MODEL:-../.deps/pilot-model}/src\"",
@@ -28,8 +28,10 @@
     "@tycheg/reasonr-vite": "^0.7.1"
   },
   "reasonr": {
+    "default": "catalogs/antd",
     "apps": {
       "Rider": "catalogs/theya"
-    }
+    },
+    "types": "types"
   }
 }

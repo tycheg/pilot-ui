@@ -1,7 +1,7 @@
 // What the ride sheet's parts share: the points on the map, the pin mode,
 // the classes loaded for the request, the request's values.
 import { createContext, useContext } from "react";
-import type { RideOption } from "../../primitives/reasonr-ui";
+import type { RideOption } from "../../../types/Booking";
 import type { Point } from "./mapview";
 
 export interface RideCtx {
@@ -20,7 +20,3 @@ export interface RideCtx {
 export const RideContext = createContext<RideCtx | null>(null);
 
 export const useRide = () => useContext(RideContext);
-
-/** A fare as money: $27.96. */
-export const money = (amount: string | number | null | undefined) =>
-  amount === null || amount === undefined || amount === "" ? "" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(amount));

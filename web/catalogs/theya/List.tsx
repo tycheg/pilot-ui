@@ -5,7 +5,7 @@ import { Button } from "@theya/shadcn/ui/button";
 import { EmptyState } from "@theya/shadcn/ui/empty-state";
 import { ListItem } from "@theya/shadcn/ui/list-item";
 import { useT, type Node } from "@tycheg/reasonr-runtime";
-import type { ListProps } from "../../primitives/reasonr-ui";
+import type { ListProps } from "../../types";
 import { QueryErrors, rowsOf } from "./ui";
 
 /** What an empty list of the rider app says, by its query: why it is empty and what to do. */

@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { testCommand } from "@tycheg/reasonr-vite/testing";
 import AlertsPrompt, { declinedKey } from "./AlertsPrompt";
-import { TokenGate } from "./ui";
+import { TokenGate } from "../ui";
 
 beforeEach(() => localStorage.removeItem(declinedKey));
 afterEach(cleanup);

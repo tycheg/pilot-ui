@@ -70,9 +70,9 @@ const props = (d: Desk, make: UAFactory) => ({
 describe("Fareline Softphone", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("is the platform's primitive", () => {
+  it("is Telephony' own primitive: in the registry by its full name", () => {
     expect(std.Softphone).toBeUndefined();
-    expect({ ...std, ...own }.Softphone).toBe(Softphone);
+    expect({ ...std, ...own }["Telephony.Softphone"]).toBe(Softphone);
   });
 
   it("reaches the PBX on the page's host by default", () => {

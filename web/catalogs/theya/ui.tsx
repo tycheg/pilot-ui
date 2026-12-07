@@ -82,3 +82,7 @@ export const MainAction = createContext(false);
  * the browser asks its permission then, not when the offer shows.
  */
 export const TokenGate = createContext<{ armed: boolean } | null>(null);
+
+/** A fare as money: $27.96. */
+export const money = (amount: string | number | null | undefined) =>
+  amount === null || amount === undefined || amount === "" ? "" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(amount));

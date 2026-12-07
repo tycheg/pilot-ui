@@ -5,10 +5,10 @@
 // device keeps, which the Push fake takes. The store apps give their own.
 import { Space, Typography } from "antd";
 import { useEffect, useState } from "react";
-import type { PushTokenProps } from "./reasonr-ui";
-import { deviceToken, env, subscription } from "../lib/device";
+import type { PushTokenProps } from "../../types";
+import { deviceToken, env, subscription } from "../../lib/device";
 
-export { deviceToken, storageKey } from "../lib/device";
+export { deviceToken, storageKey } from "../../lib/device";
 
 export default function PushToken({ value, onChange, error, rr }: PushTokenProps) {
   const [problem, setProblem] = useState("");

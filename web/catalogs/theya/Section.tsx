@@ -1,5 +1,5 @@
 import { nodes } from "./ui";
-import type { SectionProps } from "../../primitives/reasonr-ui";
+import type { SectionProps } from "../../types";
 
 /** A section with its title. */
 export default function Section({ caption, children }: SectionProps) {

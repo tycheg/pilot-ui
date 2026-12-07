@@ -3,7 +3,7 @@
 import { ListItem } from "@theya/shadcn/ui/list-item";
 import { NavArrowRight } from "iconoir-react";
 import { InApp } from "./ui";
-import type { LinkProps } from "../../primitives/reasonr-ui";
+import type { LinkProps } from "../../types";
 
 export default function Link({ href, go, caption, rr }: LinkProps) {
   return (

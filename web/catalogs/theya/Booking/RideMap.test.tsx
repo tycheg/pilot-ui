@@ -4,7 +4,7 @@
 import { cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderOnScreen, testItems, testRR, testScreen } from "@tycheg/reasonr-vite/testing";
-import type { Trip } from "../../primitives/reasonr-ui";
+import type { Trip } from "../../../types/Booking";
 import RideMap from "./RideMap";
 
 // The map is MapLibre on WebGL: here it shows what it is given.

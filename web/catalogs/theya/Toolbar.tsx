@@ -1,5 +1,5 @@
 import { nodes } from "./ui";
-import type { ToolbarProps } from "../../primitives/reasonr-ui";
+import type { ToolbarProps } from "../../types";
 
 /** An action bar: the screen's actions above its content. */
 export default function Toolbar({ children }: ToolbarProps) {

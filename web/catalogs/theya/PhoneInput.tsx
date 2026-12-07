@@ -1,6 +1,6 @@
 import { TextField } from "@theya/shadcn/ui/text-field";
 import { optional } from "./options";
-import type { PhoneInputProps } from "../../primitives/reasonr-ui";
+import type { PhoneInputProps } from "../../types";
 
 /** A phone number in international form: +15125550140. */
 export default function PhoneInput({ value, onChange, error, type, rr }: PhoneInputProps) {

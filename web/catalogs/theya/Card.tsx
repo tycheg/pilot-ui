@@ -2,7 +2,7 @@
 // not shown), its actions under them.
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@theya/shadcn/ui/description-list";
 import { Skeleton } from "@theya/shadcn/ui/skeleton";
-import type { CardProps } from "../../primitives/reasonr-ui";
+import type { CardProps } from "../../types";
 import { get, QueryErrors, shown } from "./ui";
 
 export default function Card<V>(p: CardProps<V>) {

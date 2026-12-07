@@ -1,8 +1,8 @@
-// RideMap (primitives/ride.rr of the model): the rider's map with the ride
-// sheet. Without a ride the sheet holds the request (the nodes inside);
-// with one, the ride as it goes: finding a driver, the car coming with its
-// plate and minutes, the driver here, on the way, the summary or the
-// cancellation, with the ride's actions under it.
+// RideMap (Booking's own, contexts/Booking/primitives/ride.rr of the model):
+// the rider's map with the ride sheet. Without a ride the sheet holds the
+// request (the nodes inside); with one, the ride as it goes: finding a
+// driver, the car coming with its plate and minutes, the driver here, on the
+// way, the summary or the cancellation, with the ride's actions under it.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Avatar, AvatarFallback } from "@theya/shadcn/ui/avatar";
 import { Badge } from "@theya/shadcn/ui/badge";
@@ -11,10 +11,11 @@ import { Spinner } from "@theya/shadcn/ui/spinner";
 import { SuccessCheck } from "@theya/shadcn/ui/success-check";
 import { Phone } from "iconoir-react";
 import { useScreen, type Item } from "@tycheg/reasonr-runtime";
-import type { RideMapProps, RideOption, Trip } from "../../primitives/reasonr-ui";
+import type { RideMapProps, RideOption, Trip } from "../../../types/Booking";
 import { RideMapView, type Point } from "./mapview";
-import { money, RideContext, type RideCtx } from "./ride";
-import { MainAction } from "./ui";
+import { RideContext, type RideCtx } from "./ride";
+import { money } from "../ui";
+import { MainAction } from "../ui";
 
 /** The app's screen of calls (Telephony): the ride sheet's call button opens it. */
 const callScreen = "Telephony.RiderCall";

@@ -4,7 +4,7 @@
 import { Badge } from "@theya/shadcn/ui/badge";
 import { useLabel } from "@tycheg/reasonr-runtime";
 import { useValues } from "./values";
-import type { StateBadgeProps } from "../../primitives/reasonr-ui";
+import type { StateBadgeProps } from "../../types";
 
 const bad = /cancel|declin|fail|reject|block|expired|lapsed|removed|archived/i;
 

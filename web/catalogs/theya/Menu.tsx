@@ -9,7 +9,7 @@ import { ListItem } from "@theya/shadcn/ui/list-item";
 import { Bell, ChatBubbleQuestion, Clock, CreditCard, MapPin, Map as MapIcon, NavArrowRight, Phone, User, Xmark } from "iconoir-react";
 import { useScreen, type Item } from "@tycheg/reasonr-runtime";
 import { InApp } from "./ui";
-import type { MenuProps } from "../../primitives/reasonr-ui";
+import type { MenuProps } from "../../types";
 
 /** The icons of the rider app's screens and groups. */
 const icons: Record<string, ReactNode> = {

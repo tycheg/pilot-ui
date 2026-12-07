@@ -1,10 +1,11 @@
-// CardForm on Theya (primitives/card.rr of the model): a Stripe payment
-// method for a card. In test mode the rider picks one of Stripe's test
-// cards; Stripe's card field (Elements) comes with the live setup.
+// CardForm on Theya (Payments' own, contexts/Payments/primitives/card.rr): a
+// Stripe payment method for a card. In test mode the rider picks one of
+// Stripe's test cards; Stripe's card field (Elements) comes with the live
+// setup.
 import { OptionCard, OptionCardGroup } from "@theya/shadcn/ui/option-card";
 import { CreditCard } from "iconoir-react";
-import { testCards } from "../../lib/cards";
-import type { CardFormProps } from "../../primitives/reasonr-ui";
+import { testCards } from "../../../lib/cards";
+import type { CardFormProps } from "../../../types/Payments";
 
 export default function CardForm({ value, onChange, error, rr }: CardFormProps) {
   return (

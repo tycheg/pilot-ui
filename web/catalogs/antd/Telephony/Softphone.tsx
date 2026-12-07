@@ -1,17 +1,17 @@
-// Softphone is Fareline's own primitive (primitives/softphone.rr of the
-// model): the agent's phone in the browser. It registers with the PBX over
-// SIP on a WebSocket as the agent's extension while the desk is open, so
-// the PBX can ring it when the shift starts, and answers the PBX's ring by
-// itself: the PBX rings it into the agent's own conference, and every call
-// the desk takes joins that conference. Without a microphone — none, or no
-// permission in three seconds — it answers to listen only.
-//
-// The PBX: VITE_PBX_WS (ws://<the page's host>:5066 by default), the SIP
-// domain VITE_PBX_DOMAIN (fareline.local) and the agents' password
-// VITE_PBX_PASSWORD (the pilot's PBX gives every extension one).
+// Softphone is Fareline's own primitive
+// (contexts/Telephony/primitives/softphone.rr of the model): the agent's
+// phone in the browser. It registers with the PBX over SIP on a WebSocket as
+// the agent's extension while the desk is open, so the PBX can ring it when
+// the shift starts, and answers the PBX's ring by itself: the PBX rings it
+// into the agent's own conference, and every call the desk takes joins that
+// conference. Without a microphone — none, or no permission in three seconds
+// — it answers to listen only.  The PBX: VITE_PBX_WS (ws://<the page's
+// host>:5066 by default), the SIP domain VITE_PBX_DOMAIN (fareline.local)
+// and the agents' password VITE_PBX_PASSWORD (the pilot's PBX gives every
+// extension one).
 import { Alert, Button, Space, Tag, Typography } from "antd";
 import { useEffect, useRef, useState } from "react";
-import type { SoftphoneProps } from "./reasonr-ui";
+import type { SoftphoneProps } from "../../../types/Telephony";
 
 type Env = Record<string, string | undefined>;
 const env: Env = (import.meta as unknown as { env?: Env }).env ?? {};

@@ -9,9 +9,9 @@ import CardForm, { testCards } from "./CardForm";
 const rr: RR = { root: { "data-rr": "x" }, submit: {}, open: {}, more: {}, input: () => ({}), result: () => ({}), item: () => ({}) };
 
 describe("Fareline CardForm", () => {
-  it("is the platform's primitive", () => {
+  it("is Payments' own primitive: in the registry by its full name", () => {
     expect(std.CardForm).toBeUndefined();
-    expect({ ...std, ...own }.CardForm).toBe(CardForm);
+    expect({ ...std, ...own }["Payments.CardForm"]).toBe(CardForm);
   });
 
   it("gives the payment method of the test card picked", () => {

@@ -1,5 +1,5 @@
 import { useLabel, useScreen } from "@tycheg/reasonr-runtime";
-import type { DateTimeProps } from "../../primitives/reasonr-ui";
+import type { DateTimeProps } from "../../types";
 
 /** A moment, in the record's zone when it has one. */
 export default function DateTime({ value, zone, rr }: DateTimeProps) {

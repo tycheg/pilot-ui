@@ -1,11 +1,11 @@
-// CardForm is Fareline's own primitive (primitives/card.rr of the model):
-// it gives a Stripe payment method for a card. In test mode the rider picks
-// one of Stripe's test cards, which Stripe's test mode and stripe-mock both
-// take; Stripe's card field (Elements) needs a publishable key and comes
-// with the live setup.
+// CardForm is Fareline's own primitive (Payments' own,
+// contexts/Payments/primitives/card.rr): it gives a Stripe payment method
+// for a card. In test mode the rider picks one of Stripe's test cards, which
+// Stripe's test mode and stripe-mock both take; Stripe's card field
+// (Elements) needs a publishable key and comes with the live setup.
 import { Radio, Space, Typography } from "antd";
-import type { CardFormProps } from "./reasonr-ui";
-import { testCards } from "../lib/cards";
+import type { CardFormProps } from "../../../types/Payments";
+import { testCards } from "../../../lib/cards";
 
 export { testCards };
 
