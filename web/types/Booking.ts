@@ -12,6 +12,14 @@ export interface AccountName {
   name: string;
 }
 
+export interface WorkRideState {
+  rideId: string;
+  status: RideStatus;
+  driver: string;
+  pickupAt: string;
+  fare: string;
+}
+
 export interface MyRideRow {
   rideId: string;
   pickup: string;
@@ -111,6 +119,7 @@ export interface Trip {
   carFound: boolean;
   carLat: number;
   carLon: number;
+  carHeading: number;
   minutes: number | null;
   pickupAt: string | null;
   reason: string;
@@ -182,6 +191,7 @@ export interface CarPoint {
   found: boolean;
   lat: number;
   lon: number;
+  heading: number;
 }
 
 export interface CarsAway {

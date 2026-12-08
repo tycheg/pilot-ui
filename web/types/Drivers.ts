@@ -57,8 +57,6 @@ export interface DriverDetails {
   rejection: string;
   atBase: string | null;
   baseName: string;
-  tagged: Array<string>;
-  tagNames: Array<string>;
   statusReason: string;
   permanently: boolean;
   vehicleId: string | null;
@@ -95,11 +93,6 @@ export interface VehicleState {
   archived: boolean;
   plate: string;
   vehicleClass: string;
-}
-
-export interface TagOption {
-  tagId: string;
-  name: string;
 }
 
 export interface VehicleOption {

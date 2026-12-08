@@ -3,7 +3,7 @@
 
 import type { EnumFilter, Item, QueryError, RR } from "@tycheg/reasonr-runtime";
 
-export type DeskStatus = "offline" | "starting" | "away" | "available" | "ringing" | "dialing" | "talking" | "adding" | "conference" | "handingOff";
+export type DeskStatus = "offline" | "starting" | "away" | "available" | "ringing" | "dialing" | "talking";
 
 export interface AgentRow {
   agentId: string;
@@ -59,7 +59,7 @@ export interface DeskParty {
   rideKnown: boolean;
 }
 
-export type CallStatus = "incoming" | "riderMenu" | "confirmCancel" | "withDriverMenu" | "driverMenu" | "calling" | "queued" | "offered" | "withAgent" | "connecting" | "dialingPeer" | "direct" | "ending" | "ended";
+export type CallStatus = "incoming" | "riderMenu" | "confirmCancel" | "calling" | "queued" | "offered" | "withAgent" | "ending" | "ended";
 
 export interface CallRow {
   callId: string;
@@ -197,15 +197,6 @@ export interface Name {
   name: string;
 }
 
-export interface RecordingRow {
-  recordingId: string;
-  startedAt: string;
-  agentName: string;
-  callName: string;
-  seconds: number;
-  audio: unknown | null;
-}
-
 export interface RoleGrants {
   permissions: Array<string>;
   scopes: Array<string>;
@@ -220,9 +211,9 @@ export type Party = "unknown" | "rider" | "driver" | "agent";
 
 export type Direction = "incoming" | "outgoing";
 
-export type Menu = "plain" | "cancelRide" | "callDriver" | "callRider";
+export type Menu = "plain" | "cancelRide";
 
-export type Purpose = "office" | "toDriver" | "toRider" | "callback";
+export type Purpose = "office" | "callback";
 
 export interface Caller {
   party: Party;
@@ -251,14 +242,6 @@ export interface CallerRide {
   riderName: string;
 }
 
-export interface RideDriver {
-  driver: string | null;
-}
-
-export interface DriverRide {
-  ride: string | null;
-}
-
 export type CallCallsSort = "startedAtDesc" | "startedAt";
 
 export type PhoneLineLinesSort = "name" | "nameDesc";
@@ -284,32 +267,15 @@ export interface PreparedAgentCallDriver {
 export interface PreparedChannelParked {
   dialed: LineOfNumber;
   who: Caller;
-  other: Peer;
 }
 
 export interface PreparedChannelDtmf {
   who: Caller;
-  other: Peer;
-}
-
-export interface PreparedCallRequestRiderCallsDriver {
-  mine: Peer;
-  who: Caller;
-  other: Peer;
-  dialed: LineOfNumber;
 }
 
 export interface PreparedCallRequestRiderCallsOffice {
   mine: Peer;
   who: Caller;
-  other: Peer;
-  dialed: LineOfNumber;
-}
-
-export interface PreparedCallRequestDriverCallsRider {
-  mine: Peer;
-  who: Caller;
-  other: Peer;
   dialed: LineOfNumber;
 }
 

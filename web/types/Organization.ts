@@ -51,10 +51,6 @@ export interface EmployeeDetails {
   joinedAt: string | null;
   assigned: Array<string>;
   roleNames: Array<string>;
-  tagged: Array<string>;
-  tagNames: Array<string>;
-  onSchedule: string | null;
-  scheduleName: string;
 }
 
 export type InvitationStatus = "open" | "accepted" | "revoked";
@@ -70,25 +66,6 @@ export interface InvitationOffer {
   invitationId: string;
   name: string;
   status: InvitationStatus;
-}
-
-export interface LegalEntityRow {
-  legalEntityId: string;
-  name: string;
-  legalName: string;
-  taxId: string | null;
-  archived: boolean;
-}
-
-export interface LegalEntityDetails {
-  legalEntityId: string;
-  entityName: string;
-  entityLegalName: string;
-  entityTaxId: string | null;
-  entityPhone: string;
-  entityAddress: string;
-  entityMailingAddress: string;
-  archived: boolean;
 }
 
 export interface RoleGrants {
@@ -112,39 +89,6 @@ export interface RoleDetails {
 
 export interface RoleReach {
   bases: Array<string>;
-}
-
-export interface DayHours {
-  day: number;
-  from: string;
-  to: string;
-}
-
-export interface ScheduleRow {
-  scheduleId: string;
-  name: string;
-  archived: boolean;
-}
-
-export interface ScheduleDetails {
-  scheduleId: string;
-  scheduleName: string;
-  scheduleHours: Array<DayHours>;
-  archived: boolean;
-}
-
-export interface TagRow {
-  tagId: string;
-  name: string;
-  hex: string;
-  archived: boolean;
-}
-
-export interface TagDetails {
-  tagId: string;
-  tagName: string;
-  tagHex: string;
-  archived: boolean;
 }
 
 export interface GeoPoint {
@@ -187,13 +131,7 @@ export type EmployeeStaffSort = "name" | "nameDesc" | "status" | "statusDesc";
 
 export type InvitationInvitationsSort = "invitedAtDesc" | "invitedAt" | "name" | "nameDesc" | "status" | "statusDesc";
 
-export type LegalEntityLegalEntitiesSort = "name" | "nameDesc" | "legalName" | "legalNameDesc" | "taxId" | "taxIdDesc";
-
 export type RoleRolesSort = "name" | "nameDesc";
-
-export type WorkScheduleSchedulesSort = "name" | "nameDesc";
-
-export type TagTagsSort = "name" | "nameDesc";
 
 export interface PreparedBaseOpen {
   c: CityRef;

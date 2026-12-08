@@ -9,7 +9,9 @@ import RideMap from "./RideMap";
 
 // The map is MapLibre on WebGL: here it shows what it is given.
 vi.mock("./mapview", () => ({
-  RideMapView: (p: { car?: { lat: number; lon: number }; pickup?: unknown }) => <div data-testid="map" data-car={p.car ? "yes" : "no"} data-pickup={p.pickup ? "yes" : "no"} />,
+  RideMapView: (p: { car?: { lat: number; lon: number; heading: number }; pickup?: unknown }) => (
+    <div data-testid="map" data-car={p.car ? "yes" : "no"} data-heading={p.car?.heading} data-pickup={p.pickup ? "yes" : "no"} />
+  ),
 }));
 
 afterEach(cleanup);
@@ -18,7 +20,7 @@ const place = (label: string, lat: number, lon: number) => ({ label, lat, lon })
 
 const trip = (t: Partial<Trip>): Trip => ({
   rideId: "r1", status: "booked", pickup: place("Texas Capitol", 30.27, -97.74), dropoff: place("Austin Airport", 30.19, -97.67),
-  className: "Economy", fare: "27.96", payBy: "card", payment: "authorized", driver: "", car: "", plate: "", carFound: false, carLat: 0, carLon: 0,
+  className: "Economy", fare: "27.96", payBy: "card", payment: "authorized", driver: "", car: "", plate: "", carFound: false, carLat: 0, carLon: 0, carHeading: 0,
   minutes: null, pickupAt: null, reason: "", alerts: false, signedUp: true, ...t,
 });
 
@@ -49,11 +51,12 @@ describe("RideMap", () => {
   });
 
   it("the car coming: minutes, the driver, the plate, Call; the car on the map", () => {
-    const { getByText, getByTestId } = show(trip({ status: "assigned", minutes: 4, driver: "17 Maria Lopez", car: "Toyota Camry", plate: "TX 4KP", carFound: true, carLat: 30.26, carLon: -97.73 }));
+    const { getByText, getByTestId } = show(trip({ status: "assigned", minutes: 4, driver: "17 Maria Lopez", car: "Toyota Camry", plate: "TX 4KP", carFound: true, carLat: 30.26, carLon: -97.73, carHeading: 135 }));
     expect(getByText("4 min away")).toBeTruthy();
     expect(getByText("Maria Lopez")).toBeTruthy();
     expect(getByText("TX 4KP")).toBeTruthy();
     expect(getByTestId("map").getAttribute("data-car")).toBe("yes");
+    expect(getByTestId("map").getAttribute("data-heading")).toBe("135");
     expect(getByText("Call")).toBeTruthy();
   });
 

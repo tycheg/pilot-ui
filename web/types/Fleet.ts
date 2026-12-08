@@ -40,115 +40,9 @@ export interface ClassDetails {
   archived: boolean;
 }
 
-export interface ColorRow {
-  colorId: string;
-  name: string;
-  hex: string;
-  archived: boolean;
-}
-
-export interface ColorDetails {
-  colorId: string;
-  colorName: string;
-  colorHex: string;
-  archived: boolean;
-}
-
-export interface PayPlanRow {
-  planId: string;
-  name: string;
-  dailyFee: string;
-  archived: boolean;
-}
-
-export interface PayPlanDetails {
-  planId: string;
-  planName: string;
-  planFee: string;
-  archived: boolean;
-}
-
-export interface GroupTypeRow {
-  typeId: string;
-  name: string;
-  archived: boolean;
-}
-
-export interface GroupTypeDetails {
-  typeId: string;
-  typeName: string;
-  archived: boolean;
-}
-
-export interface GroupParts {
-  typeKnown: boolean;
-  planKnown: boolean;
-}
-
-export interface VehicleGroupRow {
-  groupId: string;
-  name: string;
-  typeName: string;
-  planName: string;
-  priority: number;
-  archived: boolean;
-}
-
-export interface VehicleGroupDetails {
-  groupId: string;
-  groupName: string;
-  ofType: string | null;
-  typeName: string;
-  onPlan: string | null;
-  planName: string;
-  groupPriority: number;
-  groupBalanceLimit: string;
-  allowed: Array<string>;
-  classNames: Array<string>;
-  archived: boolean;
-}
-
-export interface MakeRow {
-  makeId: string;
-  name: string;
-  archived: boolean;
-}
-
-export interface MakeDetails {
-  makeId: string;
-  makeName: string;
-  archived: boolean;
-}
-
-export interface MakeState {
-  exists: boolean;
-  archived: boolean;
-}
-
 export interface BaseOption {
   baseId: string;
   name: string;
-}
-
-export interface ModelRow {
-  modelId: string;
-  make: string | null;
-  makeName: string;
-  name: string;
-  archived: boolean;
-}
-
-export interface ModelOption {
-  modelId: string;
-  label: string;
-}
-
-export interface ModelDetails {
-  modelId: string;
-  ofMake: string | null;
-  makeName: string;
-  modelName: string;
-  archived: boolean;
 }
 
 export interface RoleGrants {
@@ -177,12 +71,8 @@ export interface PartState {
 export type VehicleReview = "pending" | "approved" | "rejected";
 
 export interface VehicleSpec {
-  modelKnown: boolean;
-  colorKnown: boolean;
   classKnown: boolean;
-  groupKnown: boolean;
   baseKnown: boolean;
-  name: string;
   classCode: string;
 }
 
@@ -200,17 +90,15 @@ export interface VehicleRow {
 export interface VehicleDetails {
   vehicleId: string;
   vehiclePlate: string;
-  ofModel: string | null;
-  inColor: string | null;
+  vehicleModel: string;
+  vehicleColor: string;
   inClass: string | null;
   madeIn: number;
   vehicleVin: string;
-  inGroup: string | null;
   atBase: string | null;
   vehiclePhotos: Array<unknown>;
   name: string;
   className: string;
-  groupName: string;
   baseName: string;
   review: VehicleReview;
   rejection: string;
@@ -224,18 +112,6 @@ export interface VehicleOption {
 
 export type ClassGroupGroupsSort = "name" | "nameDesc";
 
-export type VehicleColorColorsSort = "name" | "nameDesc";
-
-export type PayPlanPlansSort = "name" | "nameDesc" | "dailyFee" | "dailyFeeDesc";
-
-export type VehicleGroupTypeTypesSort = "name" | "nameDesc";
-
-export type VehicleGroupGroupsSort = "name" | "nameDesc" | "priority" | "priorityDesc";
-
-export type VehicleMakeMakesSort = "name" | "nameDesc";
-
-export type VehicleModelModelsSort = "name" | "nameDesc";
-
 export type VehicleVehiclesSort = "plate" | "plateDesc" | "year" | "yearDesc" | "review" | "reviewDesc";
 
 export interface PreparedVehicleClassAdd {
@@ -244,18 +120,6 @@ export interface PreparedVehicleClassAdd {
 
 export interface PreparedVehicleClassChange {
   g: GroupState;
-}
-
-export interface PreparedVehicleGroupAdd {
-  parts: GroupParts;
-}
-
-export interface PreparedVehicleGroupChange {
-  parts: GroupParts;
-}
-
-export interface PreparedVehicleModelAdd {
-  m: MakeState;
 }
 
 export interface PreparedVehicleAdd {

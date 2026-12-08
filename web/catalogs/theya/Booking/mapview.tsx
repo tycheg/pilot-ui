@@ -16,10 +16,15 @@ export interface Point {
   lon: number;
 }
 
+/** The car: where it is and which way it goes, degrees from north. */
+export interface Car extends Point {
+  heading: number;
+}
+
 export interface MapState {
   pickup?: Point;
   dropoff?: Point;
-  car?: Point;
+  car?: Car;
   /** The pin stays in the center while the rider moves the map: the point it ends at. */
   centerPin?: (p: Point) => void;
   /** The height of the sheet over the map, kept clear when fitting. */
@@ -37,8 +42,11 @@ function marker(kind: "pickup" | "dropoff" | "car"): HTMLElement {
   el.setAttribute("aria-hidden", "true");
   el.dataset.pin = kind;
   if (kind === "car") {
+    // The nose turns with the car's heading; the car's glyph stays upright.
+    el.style.position = "relative";
     el.innerHTML =
-      '<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#111" stroke="#fff" stroke-width="2"/><path d="M10 19.5l1.6-4.6A2 2 0 0 1 13.5 13.5h7a2 2 0 0 1 1.9 1.4L24 19.5v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V22h-8v.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z" fill="#fff"/></svg>';
+      '<div data-nose style="position:absolute;inset:-7px;transition:transform .6s"><svg width="48" height="48" viewBox="0 0 48 48"><path d="M24 1l6 9h-12z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>' +
+      '<svg width="34" height="34" viewBox="0 0 34 34" style="position:relative"><circle cx="17" cy="17" r="16" fill="#111" stroke="#fff" stroke-width="2"/><path d="M10 19.5l1.6-4.6A2 2 0 0 1 13.5 13.5h7a2 2 0 0 1 1.9 1.4L24 19.5v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V22h-8v.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z" fill="#fff"/></svg>';
   } else {
     const shape = kind === "pickup" ? "border-radius:50%" : "border-radius:2px";
     el.innerHTML = `<div style="width:18px;height:18px;${shape};background:#111;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>`;
@@ -110,6 +118,8 @@ export function RideMapView({ pickup, dropoff, car, centerPin, bottom }: MapStat
     put("pickup", pickup);
     put("dropoff", dropoff);
     put("car", car);
+    const nose = pins.current.car?.getElement().querySelector<HTMLElement>("[data-nose]");
+    if (nose && car) nose.style.transform = `rotate(${car.heading}deg)`;
     const draw = () => {
       const line =
         pickup && dropoff && !centerPin
@@ -119,7 +129,7 @@ export function RideMapView({ pickup, dropoff, car, centerPin, bottom }: MapStat
     };
     if (m.isStyleLoaded()) draw();
     else m.once("idle", draw);
-  }, [pickup?.lat, pickup?.lon, dropoff?.lat, dropoff?.lon, car?.lat, car?.lon, !!centerPin]);
+  }, [pickup?.lat, pickup?.lon, dropoff?.lat, dropoff?.lon, car?.lat, car?.lon, car?.heading, !!centerPin]);
 
   // Fit what there is above the sheet; in pin mode, center the pickup.
   useEffect(() => {

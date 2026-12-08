@@ -45,24 +45,6 @@ export interface BaseNames {
   names: string;
 }
 
-export interface BulletinRow {
-  bulletinId: string;
-  postedAt: string;
-  text: string;
-  important: boolean;
-  byName: string;
-  archived: boolean;
-}
-
-export interface BulletinDetails {
-  bulletinId: string;
-  postedAt: string;
-  bulletinText: string;
-  isImportant: boolean;
-  byName: string;
-  archived: boolean;
-}
-
 export interface ChatRow {
   driverId: string;
   driverName: string;
@@ -132,65 +114,6 @@ export interface Alerts {
   on: boolean;
 }
 
-export interface StaffOption {
-  staffId: string;
-  name: string;
-}
-
-export type TicketStatus = "received" | "open" | "onHold" | "solved" | "closed" | "spam";
-
-export type TicketPriority = "low" | "normal" | "high";
-
-export interface TopicRow {
-  topicId: string;
-  name: string;
-  archived: boolean;
-}
-
-export interface TopicDetails {
-  topicId: string;
-  topicName: string;
-  archived: boolean;
-}
-
-export interface TicketRow {
-  ticketId: string;
-  openedAt: string;
-  requester: string;
-  topicName: string;
-  subject: string;
-  status: TicketStatus;
-  priority: TicketPriority;
-  assigneeName: string;
-  updatedAt: string;
-}
-
-export interface TicketDetails {
-  ticketId: string;
-  openedAt: string;
-  requester: string;
-  fromDriver: boolean;
-  topicName: string;
-  subject: string;
-  status: TicketStatus;
-  priority: TicketPriority;
-  assigneeName: string;
-  updatedAt: string;
-}
-
-export interface ThreadRow {
-  messageId: string;
-  at: string;
-  author: string;
-  text: string;
-  fromRequester: boolean;
-}
-
-export interface Owners {
-  driver: string | null;
-  rider: string | null;
-}
-
 export type Platform = "android" | "ios" | "web";
 
 export interface RoleGrants {
@@ -201,8 +124,6 @@ export interface RoleGrants {
 export interface Name {
   name: string;
 }
-
-export type TicketTicketsSort = "updatedAtDesc";
 
 export interface PreparedAnnouncementPublish {
   names: BaseNames;
@@ -221,32 +142,6 @@ export interface PreparedAnnouncement_fanout3Step {
   _rows: Page<NewsRef>;
 }
 
-export interface PreparedBulletinPost {
-  by: Name;
-}
-
 export interface PreparedDriverReply {
-  by: Name;
-}
-
-export interface PreparedTicketAsk {
-  t: Name;
-  who: Name;
-}
-
-export interface PreparedTicketAskAsRider {
-  t: Name;
-  who: Name;
-}
-
-export interface PreparedTicketTake {
-  by: Name;
-}
-
-export interface PreparedTicketAssign {
-  e: Name;
-}
-
-export interface PreparedTicketAnswer {
   by: Name;
 }

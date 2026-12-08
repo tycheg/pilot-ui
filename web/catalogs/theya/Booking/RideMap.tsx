@@ -148,7 +148,8 @@ export default function RideMap(p: RideMapProps) {
   const dropoff = riding ? point(trip?.dropoff) : points.dropoff;
   // The car is on the map while it comes and drives, not after.
   const moving = ["assigned", "arrived", "onBoard"].includes(String(trip?.status));
-  const car = riding && moving && trip?.carFound ? point({ lat: trip.carLat, lon: trip.carLon }) : undefined;
+  const at = riding && moving && trip?.carFound ? point({ lat: trip.carLat, lon: trip.carLon }) : undefined;
+  const car = at && { ...at, heading: trip?.carHeading ?? 0 };
   return (
     <RideContext.Provider value={ctx}>
       <div {...p.rr.root} className="fixed inset-x-0 top-0 bottom-[calc(64px+env(safe-area-inset-bottom))] mx-auto max-w-[480px] overflow-hidden">
